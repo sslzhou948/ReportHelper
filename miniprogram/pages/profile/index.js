@@ -92,8 +92,11 @@ Page({
       showApiErrorToast(error, '\u52a0\u8f7d\u6211\u7684\u9875\u9762\u5931\u8d25');
     });
   },
-  goArchive() {
-    wx.navigateTo({ url: '/pages/profile/archive' });
+  goArchive(event) {
+    this.setData({ switcherVisible: false });
+    const profileId = event && event.detail && event.detail.profileId;
+    const url = profileId ? `/pages/profile/archive?profileId=${profileId}` : '/pages/profile/archive';
+    wx.navigateTo({ url });
   },
   openSwitcher() {
     this.setData({ switcherVisible: true });
@@ -107,6 +110,7 @@ Page({
     this.load();
   },
   addProfile() {
+    this.setData({ switcherVisible: false });
     wx.navigateTo({ url: '/pages/profile/add' });
   },
   showStatic(event) {

@@ -4,6 +4,7 @@ const { calculateTone } = require('../../utils/trend');
 const { buildSourcePreviewUrls, getStoredUploadPhotos } = require('../../utils/source-preview');
 const { markerText, metricReportMarkers } = require('../../utils/report-markers');
 const { normalizeMetricCategory } = require('../../utils/metric-category');
+const { safeNavigateBack } = require('../../utils/navigation');
 const {
   REF_RANGE_MODES,
   TONE_OPTIONS,
@@ -276,7 +277,7 @@ Page({
       this.returnToOcrConfirmation();
       return;
     }
-    wx.navigateBack();
+    safeNavigateBack('/pages/home/index');
   },
 
   startEdit() {
@@ -598,7 +599,7 @@ Page({
       }).then(() => {
         wx.showToast({ title: '已保存修改', icon: 'success' });
         this.setData({ saving: false, editing: false, saveDebug: 'saved' });
-        setTimeout(() => wx.navigateBack(), 500);
+        setTimeout(() => safeNavigateBack('/pages/home/index'), 500);
       }).catch((error) => {
         this.setData({ saving: false, saveDebug: error && error.code ? `failed:${error.code}` : 'failed' });
         showApiErrorToast(error, '保存修改失败');

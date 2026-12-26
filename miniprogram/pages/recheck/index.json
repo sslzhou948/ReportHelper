@@ -3,6 +3,6 @@
     "network-banner": "/components/network-banner/network-banner",
     "loading-slow-banner": "/components/loading-slow-banner/loading-slow-banner"
   },
-  "backgroundColorTop": "#638965",
-  "backgroundColor": "#F7F5F2"
+  "backgroundColorTop": "#F7F5F0",
+  "backgroundColor": "#F7F5F0"
 }

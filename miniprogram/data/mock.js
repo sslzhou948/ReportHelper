@@ -1,3 +1,11 @@
+const { addDays, formatDate } = require('../utils/date');
+
+const today = formatDate(new Date());
+
+function daysFromToday(offset) {
+  return addDays(today, offset);
+}
+
 const metricDefinitions = {
   wbc: {
     key: 'wbc',
@@ -113,8 +121,8 @@ const reports = [
     type: '血常规',
     typeKey: 'blood_routine',
     hospital: '协和医院',
-    reportDate: '2026-04-28',
-    abnormalCount: 2,
+    reportDate: daysFromToday(-3),
+    abnormalCount: 1,
     note: '术后第 24 个月常规复查',
     metrics: [
       { metricKey: 'wbc', valueType: 'quantitative', valueNumeric: 3.2, unit: '×10⁹/L', refRangeLow: 3.5, refRangeHigh: 10.0, isPinned: true },
@@ -128,8 +136,9 @@ const reports = [
     type: 'CT 胸部',
     typeKey: 'ct_chest',
     hospital: '肿瘤医院',
-    reportDate: '2026-04-15',
+    reportDate: daysFromToday(-8),
     abnormalCount: 0,
+    note: '双肺纹理清晰，与前片对比大致同前',
     metrics: []
   },
   {
@@ -138,7 +147,7 @@ const reports = [
     type: '肝功能',
     typeKey: 'liver_function',
     hospital: '协和医院',
-    reportDate: '2026-04-10',
+    reportDate: daysFromToday(-14),
     abnormalCount: 1,
     metrics: [
       { metricKey: 'alt', valueType: 'quantitative', valueNumeric: 32, unit: 'U/L', refRangeLow: 0, refRangeHigh: 40 },
@@ -152,11 +161,175 @@ const reports = [
     type: '肿瘤标志物',
     typeKey: 'tumor_markers',
     hospital: '协和医院',
-    reportDate: '2026-03-22',
+    reportDate: daysFromToday(-21),
     abnormalCount: 1,
     metrics: [
       { metricKey: 'cea', valueType: 'quantitative', valueNumeric: 6.8, unit: 'ng/mL', refRangeLow: 0, refRangeHigh: 5.0, isPinned: true },
       { metricKey: 'ca153', valueType: 'quantitative', valueNumeric: 18, unit: 'U/mL', refRangeLow: 0, refRangeHigh: 31.3 }
+    ]
+  },
+  {
+    id: 'report_blood_hist_1',
+    profileId: 'profile_mom',
+    type: '血常规',
+    typeKey: 'blood_routine',
+    hospital: '协和医院',
+    reportDate: daysFromToday(-35),
+    abnormalCount: 1,
+    metrics: [
+      { metricKey: 'wbc', valueType: 'quantitative', valueNumeric: 3.4, unit: '×10⁹/L', refRangeLow: 3.5, refRangeHigh: 10.0, isPinned: true },
+      { metricKey: 'hgb', valueType: 'quantitative', valueNumeric: 125, unit: 'g/L', refRangeLow: 115, refRangeHigh: 150, isPinned: true },
+      { metricKey: 'plt', valueType: 'quantitative', valueNumeric: 176, unit: '×10⁹/L', refRangeLow: 125, refRangeHigh: 350 }
+    ]
+  },
+  {
+    id: 'report_liver_hist_1',
+    profileId: 'profile_mom',
+    type: '肝功能',
+    typeKey: 'liver_function',
+    hospital: '协和医院',
+    reportDate: daysFromToday(-45),
+    abnormalCount: 0,
+    metrics: [
+      { metricKey: 'alt', valueType: 'quantitative', valueNumeric: 35, unit: 'U/L', refRangeLow: 0, refRangeHigh: 40 },
+      { metricKey: 'ast', valueType: 'quantitative', valueNumeric: 31, unit: 'U/L', refRangeLow: 0, refRangeHigh: 40 },
+      { metricKey: 'tbil', valueType: 'quantitative', valueNumeric: 21.5, unit: 'μmol/L', refRangeLow: 3, refRangeHigh: 22 }
+    ]
+  },
+  {
+    id: 'report_marker_hist_1',
+    profileId: 'profile_mom',
+    type: '肿瘤标志物',
+    typeKey: 'tumor_markers',
+    hospital: '协和医院',
+    reportDate: daysFromToday(-52),
+    abnormalCount: 1,
+    metrics: [
+      { metricKey: 'cea', valueType: 'quantitative', valueNumeric: 6.1, unit: 'ng/mL', refRangeLow: 0, refRangeHigh: 5.0, isPinned: true },
+      { metricKey: 'ca153', valueType: 'quantitative', valueNumeric: 19.0, unit: 'U/mL', refRangeLow: 0, refRangeHigh: 31.3 }
+    ]
+  },
+  {
+    id: 'report_blood_hist_2',
+    profileId: 'profile_mom',
+    type: '血常规',
+    typeKey: 'blood_routine',
+    hospital: '协和医院',
+    reportDate: daysFromToday(-68),
+    abnormalCount: 0,
+    metrics: [
+      { metricKey: 'wbc', valueType: 'quantitative', valueNumeric: 3.9, unit: '×10⁹/L', refRangeLow: 3.5, refRangeHigh: 10.0, isPinned: true },
+      { metricKey: 'hgb', valueType: 'quantitative', valueNumeric: 126, unit: 'g/L', refRangeLow: 115, refRangeHigh: 150, isPinned: true },
+      { metricKey: 'plt', valueType: 'quantitative', valueNumeric: 182, unit: '×10⁹/L', refRangeLow: 125, refRangeHigh: 350 }
+    ]
+  },
+  {
+    id: 'report_liver_hist_2',
+    profileId: 'profile_mom',
+    type: '肝功能',
+    typeKey: 'liver_function',
+    hospital: '协和医院',
+    reportDate: daysFromToday(-78),
+    abnormalCount: 0,
+    metrics: [
+      { metricKey: 'alt', valueType: 'quantitative', valueNumeric: 27, unit: 'U/L', refRangeLow: 0, refRangeHigh: 40 },
+      { metricKey: 'ast', valueType: 'quantitative', valueNumeric: 24, unit: 'U/L', refRangeLow: 0, refRangeHigh: 40 },
+      { metricKey: 'tbil', valueType: 'quantitative', valueNumeric: 19.2, unit: 'μmol/L', refRangeLow: 3, refRangeHigh: 22 }
+    ]
+  },
+  {
+    id: 'report_marker_hist_2',
+    profileId: 'profile_mom',
+    type: '肿瘤标志物',
+    typeKey: 'tumor_markers',
+    hospital: '协和医院',
+    reportDate: daysFromToday(-86),
+    abnormalCount: 1,
+    metrics: [
+      { metricKey: 'cea', valueType: 'quantitative', valueNumeric: 5.3, unit: 'ng/mL', refRangeLow: 0, refRangeHigh: 5.0, isPinned: true },
+      { metricKey: 'ca153', valueType: 'quantitative', valueNumeric: 19.6, unit: 'U/mL', refRangeLow: 0, refRangeHigh: 31.3 }
+    ]
+  },
+  {
+    id: 'report_blood_hist_3',
+    profileId: 'profile_mom',
+    type: '血常规',
+    typeKey: 'blood_routine',
+    hospital: '协和医院',
+    reportDate: daysFromToday(-102),
+    abnormalCount: 0,
+    metrics: [
+      { metricKey: 'wbc', valueType: 'quantitative', valueNumeric: 4.3, unit: '×10⁹/L', refRangeLow: 3.5, refRangeHigh: 10.0, isPinned: true },
+      { metricKey: 'hgb', valueType: 'quantitative', valueNumeric: 124, unit: 'g/L', refRangeLow: 115, refRangeHigh: 150, isPinned: true },
+      { metricKey: 'plt', valueType: 'quantitative', valueNumeric: 175, unit: '×10⁹/L', refRangeLow: 125, refRangeHigh: 350 }
+    ]
+  },
+  {
+    id: 'report_liver_hist_3',
+    profileId: 'profile_mom',
+    type: '肝功能',
+    typeKey: 'liver_function',
+    hospital: '协和医院',
+    reportDate: daysFromToday(-112),
+    abnormalCount: 0,
+    metrics: [
+      { metricKey: 'alt', valueType: 'quantitative', valueNumeric: 29, unit: 'U/L', refRangeLow: 0, refRangeHigh: 40 },
+      { metricKey: 'ast', valueType: 'quantitative', valueNumeric: 25, unit: 'U/L', refRangeLow: 0, refRangeHigh: 40 },
+      { metricKey: 'tbil', valueType: 'quantitative', valueNumeric: 16.8, unit: 'μmol/L', refRangeLow: 3, refRangeHigh: 22 }
+    ]
+  },
+  {
+    id: 'report_marker_hist_3',
+    profileId: 'profile_mom',
+    type: '肿瘤标志物',
+    typeKey: 'tumor_markers',
+    hospital: '协和医院',
+    reportDate: daysFromToday(-120),
+    abnormalCount: 0,
+    metrics: [
+      { metricKey: 'cea', valueType: 'quantitative', valueNumeric: 4.5, unit: 'ng/mL', refRangeLow: 0, refRangeHigh: 5.0, isPinned: true },
+      { metricKey: 'ca153', valueType: 'quantitative', valueNumeric: 20.8, unit: 'U/mL', refRangeLow: 0, refRangeHigh: 31.3 }
+    ]
+  },
+  {
+    id: 'report_blood_hist_4',
+    profileId: 'profile_mom',
+    type: '血常规',
+    typeKey: 'blood_routine',
+    hospital: '协和医院',
+    reportDate: daysFromToday(-135),
+    abnormalCount: 0,
+    metrics: [
+      { metricKey: 'wbc', valueType: 'quantitative', valueNumeric: 5.2, unit: '×10⁹/L', refRangeLow: 3.5, refRangeHigh: 10.0, isPinned: true },
+      { metricKey: 'hgb', valueType: 'quantitative', valueNumeric: 121, unit: 'g/L', refRangeLow: 115, refRangeHigh: 150, isPinned: true },
+      { metricKey: 'plt', valueType: 'quantitative', valueNumeric: 168, unit: '×10⁹/L', refRangeLow: 125, refRangeHigh: 350 }
+    ]
+  },
+  {
+    id: 'report_liver_hist_4',
+    profileId: 'profile_mom',
+    type: '肝功能',
+    typeKey: 'liver_function',
+    hospital: '协和医院',
+    reportDate: daysFromToday(-145),
+    abnormalCount: 0,
+    metrics: [
+      { metricKey: 'alt', valueType: 'quantitative', valueNumeric: 24, unit: 'U/L', refRangeLow: 0, refRangeHigh: 40 },
+      { metricKey: 'ast', valueType: 'quantitative', valueNumeric: 22, unit: 'U/L', refRangeLow: 0, refRangeHigh: 40 },
+      { metricKey: 'tbil', valueType: 'quantitative', valueNumeric: 14.5, unit: 'μmol/L', refRangeLow: 3, refRangeHigh: 22 }
+    ]
+  },
+  {
+    id: 'report_marker_hist_4',
+    profileId: 'profile_mom',
+    type: '肿瘤标志物',
+    typeKey: 'tumor_markers',
+    hospital: '协和医院',
+    reportDate: daysFromToday(-154),
+    abnormalCount: 0,
+    metrics: [
+      { metricKey: 'cea', valueType: 'quantitative', valueNumeric: 3.8, unit: 'ng/mL', refRangeLow: 0, refRangeHigh: 5.0, isPinned: true },
+      { metricKey: 'ca153', valueType: 'quantitative', valueNumeric: 22.5, unit: 'U/mL', refRangeLow: 0, refRangeHigh: 31.3 }
     ]
   }
 ];
@@ -166,7 +339,7 @@ const recheckPlans = [
     id: 'recheck_next',
     profileId: 'profile_mom',
     type: '常规复查',
-    date: '2026-06-01',
+    date: daysFromToday(10),
     hospital: '协和医院',
     status: 'pending',
     reminderConfig: { advance: [3, 1, 0] },
@@ -182,7 +355,7 @@ const recheckPlans = [
     id: 'recheck_ct',
     profileId: 'profile_mom',
     type: 'CT 检查',
-    date: '2026-06-12',
+    date: daysFromToday(24),
     hospital: '肿瘤医院',
     department: '影像科',
     doctor: '',

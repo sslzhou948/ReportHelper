@@ -1,5 +1,6 @@
 const { api } = require('../../utils/api');
 const { showApiErrorToast } = require('../../utils/error');
+const { safeNavigateBack } = require('../../utils/navigation');
 
 const FILTERS = [
   { key: 'all', label: '全部' },
@@ -160,7 +161,7 @@ Page({
     });
   },
   goBack() {
-    wx.navigateBack();
+    safeNavigateBack('/pages/profile/index');
   },
   goReport(event) {
     wx.navigateTo({ url: `/pages/health/report-detail?id=${event.currentTarget.dataset.id}` });

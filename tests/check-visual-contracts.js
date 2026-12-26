@@ -72,8 +72,8 @@ function assertPageBottomPadding(source, name, minRpx = 192) {
   assert.ok(match && Number(match[1]) >= minRpx, `${name} page must reserve more than the fixed bottom action height`);
 }
 
-assert.ok(appWxss.includes('--bg: #EDEAE4'), 'page background token must match wireframe');
-assert.ok(appWxss.includes('--primary: #5A7A5A'), 'primary color token must match wireframe');
+assert.ok(appWxss.includes('--bg: #F7F5F0'), 'page background token must match Palette C canvas');
+assert.ok(appWxss.includes('--primary: #C2593A'), 'primary color token must match Palette C terracotta');
 assert.ok(appWxss.includes('padding: 0 32rpx'), 'page horizontal padding must be 16px / 32rpx');
 assert.ok(appWxss.includes('border-radius: 44rpx'), 'card radius must be 22px / 44rpx');
 assert.ok(appWxss.includes('height: 96rpx'), 'primary button height must be 48px / 96rpx');
@@ -86,7 +86,7 @@ assert.ok(homeWxml.includes('layout.homeBannerPaddingTop'), 'home banner must us
 assert.ok(homeWxml.includes('layout.homeBannerMinHeight'), 'home banner must use dynamic min-height');
 assert.ok(homeWxss.includes('padding-right: 188rpx'), 'home head must reserve right-side capsule area');
 assert.ok(homeWxss.includes('width: 100%'), 'home cards must define full-width layout');
-assert.ok(homeWxss.includes('min-height: 128rpx'), 'home action cards must keep the approved compact refreshed height');
+assert.ok(homeWxss.includes('height: 88rpx'), 'home action bar must keep the 44pt minimum touch height');
 assert.ok(homeWxss.includes('.metric-sparkline'), 'home metric cards must include dynamic compact trend visuals');
 assert.ok(!homeWxml.includes('<button class="upload-cta"'), 'home upload CTA must avoid native button layout');
 assert.ok(!homeWxml.includes('<button class="card card-pad recheck-card"'), 'home recheck card must avoid native button layout');
@@ -95,10 +95,10 @@ for (const file of wxmlFiles) {
   assert.ok(!read(file).includes('<button'), `visual baseline must not use native button layout: ${file}`);
 }
 
-const homeUpload = getRule(homeWxss, '.upload-cta');
-assertDecl(homeUpload, 'width: 100%', 'home upload card must fill content width');
-assertDecl(homeUpload, 'min-height: 128rpx', 'home upload card must stay at the approved compact action height');
-assertDecl(homeUpload, 'text-align: left', 'home upload content must be left aligned');
+const homeActionBar = getRule(homeWxss, '.home-action-bar');
+assertDecl(homeActionBar, 'display: flex', 'home action bar must arrange primary and secondary actions side-by-side');
+const homeActionPrimary = getRule(homeWxss, '.home-action-primary');
+assertDecl(homeActionPrimary, 'height: 88rpx', 'home primary action must meet 44pt touch height');
 
 const homeRecheck = getRule(homeWxss, '.recheck-card');
 assertDecl(homeRecheck, 'width: 100%', 'home recheck card must fill content width');
@@ -180,7 +180,7 @@ assert.ok(recheckNewWxml.includes('class="pad new-save-zone"'), 'new recheck pag
 
 const recheckNewNav = getRule(recheckNewWxss, '.recheck-edit-nav');
 assertDecl(recheckNewNav, 'min-height: 186rpx', 'new recheck nav must reserve capsule-safe top space');
-assertDecl(recheckNewNav, 'background: #F7F5F2', 'new recheck nav must match the warm refreshed shell');
+assertDecl(recheckNewNav, 'background: #F7F5F0', 'new recheck nav must match the warm refreshed shell');
 
 const recheckNewFormRow = getRule(recheckNewWxss, '.form-row');
 assertDecl(recheckNewFormRow, 'min-height: 96rpx', 'new recheck form rows must match the product row-height standard');
@@ -273,7 +273,7 @@ assert.ok(healthSearchWxml.includes('class="result-icon"'), 'health search rows 
 
 const searchBox = getRule(healthSearchWxss, '.search-box');
 assertDecl(searchBox, 'height: 96rpx', 'health search box must match the reference input height');
-assertDecl(searchBox, 'border: 3rpx solid #668865', 'health search focused box must keep the reference green outline');
+assertDecl(searchBox, 'border: 3rpx solid #C2593A', 'health search focused box must keep the Palette C terracotta outline');
 
 const searchResultRow = getRule(healthSearchWxss, '.search-result-row');
 assertDecl(searchResultRow, 'min-height: 120rpx', 'health search result rows must match the refreshed list rhythm');
@@ -287,7 +287,7 @@ assert.ok(!pinnedManageWxml.includes('drag-handle'), 'pinned manage must not dra
 
 const pinNotice = getRule(pinnedManageWxss, '.pin-notice');
 assertDecl(pinNotice, 'min-height: 134rpx', 'pinned manage notice must match the reference guidance card height');
-assertDecl(pinNotice, 'border: 1rpx solid #C9D8C9', 'pinned manage notice must use the soft green outline');
+assertDecl(pinNotice, 'border: 1rpx solid #E8C4B6', 'pinned manage notice must use the soft warm terracotta outline');
 
 const pinRow = getRule(pinnedManageWxss, '.pin-row');
 assertDecl(pinRow, 'min-height: 120rpx', 'pinned manage rows must match the refreshed list rhythm');
@@ -306,7 +306,7 @@ assertDecl(manualNav, 'padding: 122rpx 32rpx 20rpx', 'manual entry nav must matc
 
 const manualHero = getRule(manualEntryWxss, '.template-hero');
 assertDecl(manualHero, 'min-height: 144rpx', 'manual entry template hero must keep the reference compact height');
-assertDecl(manualHero, 'background: linear-gradient(135deg, #EDF4EA 0%, #E5EDE1 100%)', 'manual entry template hero must use the soft green reference surface');
+assertDecl(manualHero, 'background: linear-gradient(135deg, #FDF4EF 0%, #F8E8DF 100%)', 'manual entry template hero must use the soft warm terracotta surface');
 
 const manualFormRow = getRule(manualEntryWxss, '.form-row');
 assertDecl(manualFormRow, 'min-height: 100rpx', 'manual entry form rows must align with the product row rhythm');
@@ -328,7 +328,7 @@ assert.ok(customMetricsWxml.includes('class="template-add-inline"') && customMet
 
 const customAddInline = getRule(customMetricsWxss, '.template-add-inline');
 assertDecl(customAddInline, 'height: 76rpx', 'custom metrics inline add action must match the search and filter control height');
-assertDecl(customAddInline, 'background: #E8EFE4', 'custom metrics inline add action must use the soft green refreshed action surface');
+assertDecl(customAddInline, 'background: #FBF0EB', 'custom metrics inline add action must use the soft warm terracotta action surface');
 
 const customTools = getRule(customMetricsWxss, '.template-tools');
 assertDecl(customTools, 'grid-template-columns: 1fr 128rpx', 'custom metrics search and filter must share one stable row');
@@ -375,7 +375,7 @@ const axisY = getRule(trendChartWxss, '.axis-y');
 assertDecl(axisY, 'left: 72rpx', 'trend chart y-axis must reserve label space');
 
 const refLine = getRule(trendChartWxss, '.ref-line');
-assertDecl(refLine, 'border-top: 2rpx dashed var(--primary)', 'trend chart reference line must be visibly distinct');
+assertDecl(refLine, 'border-top: 2rpx dashed var(--hig-ok)', 'trend chart reference line must be visibly distinct');
 
 assert.ok(reportDetailWxss.includes('padding-bottom: calc(168rpx + env(safe-area-inset-bottom))'), 'report detail must reserve space for fixed bottom actions');
 

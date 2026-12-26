@@ -114,7 +114,7 @@ Page({
     });
   },
   goBack() {
-    wx.navigateBack();
+    backToRecheck();
   },
   onFieldInput(event) {
     if (!this.data.plan) return;

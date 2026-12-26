@@ -54,7 +54,18 @@
   background: var(--primary-soft);
 }
 
+.avatar-img {
+  flex: 0 0 auto;
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 40rpx;
+  overflow: hidden;
+  background: #FBF0EB;
+  border: 2rpx solid #F0DDD3;
+}
+
 .avatar {
+  flex: 0 0 auto;
   width: 80rpx;
   height: 80rpx;
   border-radius: 40rpx;

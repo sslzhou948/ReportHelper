@@ -1,5 +1,5 @@
 .new-record-page {
-  background: #f7f5f2;
+  background: #F7F5F0;
   color: #24211d;
 }
 
@@ -8,7 +8,7 @@
   top: auto;
   min-height: 186rpx;
   padding: 122rpx 32rpx 20rpx;
-  background: #f7f5f2;
+  background: #F7F5F0;
   border-bottom: 0;
   box-shadow: none;
 }
@@ -33,7 +33,7 @@
   min-height: 256rpx;
   padding: 38rpx 30rpx 36rpx;
   border-radius: 30rpx;
-  background: linear-gradient(135deg, #eef5ec 0%, #f6f8f4 100%);
+  background: linear-gradient(135deg, #FBF0EB 0%, #FDF4EF 100%);
   display: flex;
   align-items: center;
   gap: 18rpx;
@@ -48,7 +48,7 @@
 }
 
 .hero-title {
-  color: #527858;
+  color: #C2593A;
   font-size: 40rpx;
   line-height: 1.18;
   font-weight: 700;
@@ -71,6 +71,8 @@
   width: 154rpx;
   height: 154rpx;
   flex: 0 0 auto;
+  border-radius: 28rpx;
+  overflow: hidden;
 }
 
 .entry-list {
@@ -97,7 +99,7 @@
   width: 116rpx;
   height: 116rpx;
   border-radius: 28rpx;
-  background: linear-gradient(135deg, #edf4ea 0%, #f6f8f3 100%);
+  background: linear-gradient(135deg, #FDF4EF 0%, #FBF0EB 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -105,8 +107,10 @@
 }
 
 .entry-icon {
-  width: 78rpx;
-  height: 78rpx;
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 22rpx;
+  overflow: hidden;
 }
 
 .entry-copy {

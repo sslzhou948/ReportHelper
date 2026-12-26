@@ -1,11 +1,11 @@
 .pinned-ref-page {
-  background: #F7F5F2;
+  background: #F7F5F0;
   color: #24211D;
   padding-bottom: calc(52rpx + env(safe-area-inset-bottom));
 }
 
 .pinned-nav {
-  background: #F7F5F2;
+  background: #F7F5F0;
   border-bottom: 0;
   box-shadow: none;
 }
@@ -23,7 +23,7 @@
 }
 
 .pinned-nav .nav-side.right {
-  color: #527858;
+  color: #C2593A;
   font-weight: 600;
 }
 
@@ -35,9 +35,9 @@
   min-height: 134rpx;
   padding: 24rpx 28rpx;
   border-radius: 22rpx;
-  border: 1rpx solid #C9D8C9;
-  background: linear-gradient(180deg, #F6FAF5 0%, #F0F5EF 100%);
-  color: #4F5E4C;
+  border: 1rpx solid #E8C4B6;
+  background: linear-gradient(180deg, #FBF0EB 0%, #F7EAE3 100%);
+  color: #5C534D;
   display: flex;
   align-items: flex-start;
   gap: 18rpx;
@@ -49,8 +49,8 @@
   width: 42rpx;
   height: 42rpx;
   border-radius: 50%;
-  border: 4rpx solid #5A7A5A;
-  color: #5A7A5A;
+  border: 4rpx solid #C2593A;
+  color: #C2593A;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -62,7 +62,7 @@
 .notice-copy {
   flex: 1;
   min-width: 0;
-  color: #4F5E4C;
+  color: #5C534D;
   font-size: 28rpx;
   font-weight: 400;
   line-height: 1.62;
@@ -76,7 +76,7 @@
 }
 
 .pin-count text {
-  color: #527858;
+  color: #C2593A;
   font-weight: 700;
 }
 
@@ -115,9 +115,9 @@
 }
 
 .check.on {
-  background: linear-gradient(145deg, #6D946D 0%, #527858 100%);
-  border-color: #527858;
-  box-shadow: 0 4rpx 10rpx rgba(50, 76, 51, 0.12);
+  background: linear-gradient(145deg, #CF6B4D 0%, #C2593A 100%);
+  border-color: #C2593A;
+  box-shadow: 0 4rpx 10rpx rgba(194, 89, 58, 0.16);
 }
 
 .pin-icon {
@@ -171,7 +171,7 @@
   min-height: 92rpx;
   padding: 0 28rpx;
   border-radius: 20rpx;
-  border: 1rpx solid #C9D8C9;
+  border: 1rpx solid #E8C4B6;
   background: rgba(255, 255, 255, 0.74);
   color: #5F5953;
   display: flex;

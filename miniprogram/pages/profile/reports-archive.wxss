@@ -166,8 +166,10 @@
 }
 
 .report-icon {
-  width: 34rpx;
-  height: 34rpx;
+  width: 58rpx;
+  height: 58rpx;
+  border-radius: 14rpx;
+  overflow: hidden;
   flex: 0 0 auto;
 }
 
@@ -217,8 +219,8 @@
 }
 
 .status-badge.normal {
-  background: #edf3eb;
-  color: var(--primary);
+  background: #ECF7F1;
+  color: #2E7D5B;
 }
 
 .status-badge.muted {

@@ -7,7 +7,7 @@
 
   <view class="export-content">
     <view class="export-hero">
-      <image class="export-hero-icon" src="/assets/ui-refresh/export-hero.png" mode="aspectFit" />
+      <image class="export-hero-icon" src="/assets/ui-refresh/export-hero.png" mode="aspectFill" />
       <view class="export-hero-copy">
         <view class="export-hero-title">导出当前档案数据</view>
         <view class="export-hero-sub">包含检查报告、指标记录和复查计划。</view>
@@ -18,19 +18,19 @@
     <view class="export-section-title">导出内容</view>
     <view class="export-card">
       <view class="export-row">
-        <image class="export-row-icon" src="/assets/ui-refresh/export-report.png" mode="aspectFit" />
+        <image class="export-row-icon" src="/assets/ui-refresh/export-report.png" mode="aspectFill" />
         <view class="export-row-title">报告原始记录</view>
         <view class="export-row-value">PDF / 图片索引</view>
         <view class="export-chevron">›</view>
       </view>
       <view class="export-row">
-        <image class="export-row-icon" src="/assets/ui-refresh/export-metrics.png" mode="aspectFit" />
+        <image class="export-row-icon" src="/assets/ui-refresh/export-metrics.png" mode="aspectFill" />
         <view class="export-row-title">结构化指标</view>
         <view class="export-row-value">CSV</view>
         <view class="export-chevron">›</view>
       </view>
       <view class="export-row">
-        <image class="export-row-icon" src="/assets/ui-refresh/export-recheck.png" mode="aspectFit" />
+        <image class="export-row-icon" src="/assets/ui-refresh/export-recheck.png" mode="aspectFill" />
         <view class="export-row-title">复查计划</view>
         <view class="export-row-value">JSON</view>
         <view class="export-chevron">›</view>
@@ -44,7 +44,7 @@
 
     <view wx:if="{{exportResult}}" class="export-result-card">
       <view class="export-result-head">
-        <image class="export-result-icon" src="/assets/ui-refresh/export-ready.png" mode="aspectFit" />
+        <image class="export-result-icon" src="/assets/ui-refresh/export-ready.png" mode="aspectFill" />
         <view class="export-result-copy">
           <view class="export-result-title">{{exportReady ? '导出已生成' : '导出处理中'}}</view>
           <view class="export-result-file">{{exportResult.fileName}}</view>

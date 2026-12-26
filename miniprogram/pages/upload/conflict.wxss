@@ -54,9 +54,9 @@
 }
 
 .option.active {
-  background: #F3F8F1;
-  border-color: #527858;
-  box-shadow: inset 0 0 0 1rpx rgba(82, 120, 88, 0.18);
+  background: #FBF0EB;
+  border-color: #C2593A;
+  box-shadow: inset 0 0 0 1rpx rgba(194, 89, 58, 0.18);
 }
 
 .radio {
@@ -64,8 +64,8 @@
   width: 34rpx;
   height: 34rpx;
   border-radius: 17rpx;
-  border: 2rpx solid #A7ADA4;
-  color: #527858;
+  border: 2rpx solid #B8B0A7;
+  color: #C2593A;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -75,7 +75,7 @@
   width: 18rpx;
   height: 18rpx;
   border-radius: 9rpx;
-  background: #527858;
+  background: #C2593A;
 }
 
 .option-main {
@@ -112,7 +112,7 @@
 
 .option-source {
   flex: 0 0 150rpx;
-  color: #527858;
+  color: #C2593A;
   font-size: 24rpx;
   line-height: 1.25;
   text-align: right;
@@ -151,12 +151,12 @@
   bottom: 0;
   z-index: 20;
   padding: 22rpx 32rpx calc(22rpx + env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, rgba(247, 245, 242, 0) 0%, #F7F5F2 26%);
+  background: linear-gradient(180deg, rgba(247, 245, 240, 0) 0%, #F7F5F0 26%);
   border-top: 0;
 }
 
 .upload-ref-page {
-  background: #F7F5F2;
+  background: #F7F5F0;
   color: #24211D;
 }
 
@@ -165,7 +165,7 @@
   top: auto;
   min-height: 186rpx;
   padding: 122rpx 32rpx 20rpx;
-  background: #F7F5F2;
+  background: #F7F5F0;
   border-bottom: 0;
   box-shadow: none;
 }
@@ -199,8 +199,8 @@
 }
 
 .detail-notice.info {
-  background: #EAF1E8;
-  color: #3F5F45;
+  background: #FBF0EB;
+  color: #B34B2D;
 }
 
 .detail-notice-icon {
@@ -244,7 +244,7 @@
 
 .option.active .radio,
 .delete-option.active .radio {
-  border-color: #527858;
+  border-color: #C2593A;
 }
 
 .conflict-tip {
@@ -259,10 +259,10 @@
 .bottom-action .btn {
   height: 88rpx;
   border-radius: 18rpx;
-  background: linear-gradient(145deg, #638965 0%, #527858 100%);
+  background: linear-gradient(145deg, #C2593A 0%, #C2593A 100%);
   font-size: 31rpx;
   font-weight: 700;
-  box-shadow: 0 8rpx 18rpx rgba(50, 76, 51, 0.14);
+  box-shadow: 0 8rpx 18rpx rgba(194, 89, 58, 0.18);
 }
 
 .btn.disabled {

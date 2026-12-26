@@ -15,13 +15,13 @@
         <view class="hero-sub">有报告单，拍照识别</view>
         <view class="hero-sub">没有报告单，手动录入结果</view>
       </view>
-      <image class="hero-icon" src="/assets/ui-refresh/record-hero.png" mode="aspectFit" />
+      <image class="hero-icon" src="/assets/ui-refresh/record-hero.png" mode="aspectFill" />
     </view>
 
     <view class="entry-list">
       <view class="entry-card" bindtap="goUpload">
         <view class="entry-icon-wrap">
-          <image class="entry-icon" src="/assets/ui-refresh/record-camera.png" mode="aspectFit" />
+          <image class="entry-icon" src="/assets/ui-refresh/record-camera.png" mode="aspectFill" />
         </view>
         <view class="entry-copy">
           <view class="entry-title">拍照识别报告</view>
@@ -33,7 +33,7 @@
 
       <view class="entry-card" bindtap="goManual">
         <view class="entry-icon-wrap">
-          <image class="entry-icon" src="/assets/ui-refresh/record-pen.png" mode="aspectFit" />
+          <image class="entry-icon" src="/assets/ui-refresh/record-pen.png" mode="aspectFill" />
         </view>
         <view class="entry-copy">
           <view class="entry-title">手动录入检查结果</view>

@@ -6,7 +6,8 @@
       <view class="sheet-action" bindtap="toggleManage">{{manage ? '完成' : '管理 ›'}}</view>
     </view>
     <view wx:for="{{profiles}}" wx:key="id" class="profile-row {{item.id === currentProfileId && !manage ? 'active' : ''}}" data-id="{{item.id}}" bindtap="onProfileTap">
-      <view class="avatar">{{item.avatarText}}</view>
+      <image wx:if="{{item.id === 'profile_mom' || item.relation === '妈妈'}}" class="avatar-img" src="/assets/ui-refresh/avatar-mom.png" mode="aspectFill" />
+      <view wx:else class="avatar">{{item.avatarText}}</view>
       <view class="flex">
         <view class="profile-name">{{item.realName}} <text class="relation">{{item.relation}}</text></view>
         <view class="tiny">{{item.summary}}</view>

@@ -85,12 +85,12 @@
             <view class="report-main-top">
               <view class="report-title-block">
                 <view class="report-type">{{item.type}}</view>
-                <view class="report-meta">{{item.meta}}</view>
               </view>
               <view wx:if="{{item.needsManualInput}}" class="detail-pill primary {{openingManualIndex === index ? 'disabled' : ''}}" data-index="{{index}}" bindtap="goManualFill">{{openingManualIndex === index ? '打开中' : '手动补录 ›'}}</view>
-              <view wx:else class="detail-pill {{openingDetailIndex === index ? 'disabled' : ''}}" data-index="{{index}}" bindtap="goEdit">{{openingDetailIndex === index ? '打开中' : '查看/编辑详情 ›'}}</view>
+              <view wx:else class="detail-pill {{openingDetailIndex === index ? 'disabled' : ''}}" data-index="{{index}}" bindtap="goEdit">{{openingDetailIndex === index ? '打开中' : '核对详情 ›'}}</view>
             </view>
-            <view class="report-tags">
+            <view class="report-meta">{{item.meta}}</view>
+            <view wx:if="{{(item.canonicalTypeName && item.canonicalTypeName !== item.type) || item.modality === 'imaging' || item.examPart || item.analysisPolicy === 'view_only'}}" class="report-tags">
               <view wx:if="{{item.canonicalTypeName && item.canonicalTypeName !== item.type}}" class="tag">归一：{{item.canonicalTypeName}}</view>
               <view wx:if="{{item.modality === 'imaging'}}" class="tag">影像报告</view>
               <view wx:if="{{item.examPart}}" class="tag">{{item.examPart}}</view>

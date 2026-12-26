@@ -1,5 +1,5 @@
 .metric-help-page {
-  background: #f7f5f2;
+  background: #F7F5F0;
 }
 
 .metric-help-content {
@@ -10,8 +10,8 @@
   min-height: 80rpx;
   padding: 20rpx 24rpx;
   border-radius: 24rpx;
-  background: #edf3ec;
-  color: #4f5d4d;
+  background: #FBF0EB;
+  color: #5C534D;
   display: flex;
   align-items: center;
   gap: 18rpx;
@@ -83,10 +83,11 @@
 }
 
 .metric-icon-wrap {
-  width: 72rpx;
-  height: 72rpx;
-  border-radius: 50%;
-  background: #eef3ec;
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  background: #FBF0EB;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -94,8 +95,8 @@
 }
 
 .metric-help-icon {
-  width: 52rpx;
-  height: 52rpx;
+  width: 76rpx;
+  height: 76rpx;
 }
 
 .metric-help-copy {

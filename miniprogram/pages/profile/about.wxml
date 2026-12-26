@@ -6,7 +6,7 @@
   </view>
   <view class="pad mt-12">
     <view class="card card-pad center">
-      <view class="app-mark">病</view>
+      <image class="app-mark-img" src="/assets/onboarding/login-card-emblem.png" mode="aspectFill" />
       <view class="title mt-12">我的病例夹</view>
       <view class="sub mt-8">电子病例夹 · 健康数据管理</view>
       <view class="tiny mt-16 version-tap" bindtap="tapVersion">v1.0.0</view>

@@ -1,6 +1,7 @@
 const { api } = require('../../utils/api');
 const { showApiErrorToast } = require('../../utils/error');
 const { getReportCount, inferMimeType, validateUploadFiles } = require('../../utils/upload');
+const { safeNavigateBack } = require('../../utils/navigation');
 
 const initialPhotos = [];
 const realcaseFixtureCaseIds = [
@@ -11,6 +12,15 @@ const realcaseFixtureCaseIds = [
   'uric_electrolyte_lipid',
   'chest_ct_plain',
   'abdomen_pelvis_ct_plain'
+];
+const REALCASE_FIXTURE_PREVIEW_PHOTOS = [
+  { photoId: 'real_ACTH', url: '/assets/fixtures/fixture-acth.jpg' },
+  { photoId: 'real_thyroid', url: '/assets/fixtures/fixture-thyroid.jpg' },
+  { photoId: 'real_cortisol', url: '/assets/fixtures/fixture-cortisol.jpg' },
+  { photoId: 'real_liver_function', url: '/assets/fixtures/fixture-liver.jpg' },
+  { photoId: 'real_uric_electrolyte_lipid', url: '/assets/fixtures/fixture-biochem.jpg' },
+  { photoId: 'real_chest_ct_plain', url: '/assets/fixtures/fixture-chest-ct.jpg' },
+  { photoId: 'real_abdomen_pelvis_ct_plain', url: '/assets/fixtures/fixture-abdomen-ct.jpg' }
 ];
 const UPLOAD_DRAFT_KEY = 'uploadDraft';
 const MAX_UPLOAD_PHOTOS = 9;
@@ -401,12 +411,12 @@ Page({
         confirmText: '\u9000\u51fa',
         cancelText: '\u7ee7\u7eed',
         success: (res) => {
-          if (res.confirm) wx.navigateBack();
+          if (res.confirm) safeNavigateBack('/pages/home/index');
         }
       });
       return;
     }
-    wx.navigateBack();
+    safeNavigateBack('/pages/home/index');
   },
   chooseReportImages(sourceType) {
     if (this.data.loading) return;
@@ -628,6 +638,7 @@ Page({
     const fixtureCaseIds = realcaseFixtureCaseIds;
 
     this.setData({ loading: true });
+    wx.setStorageSync('uploadPhotos', REALCASE_FIXTURE_PREVIEW_PHOTOS);
     return api.createOcrTask({
       profileId,
       fixtureCaseIds

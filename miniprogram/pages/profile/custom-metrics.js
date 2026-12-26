@@ -51,8 +51,36 @@ function normalizeCategoryKey(category) {
   return LEGACY_CATEGORY_MAP[category] || category || DEFAULT_CATEGORY.key;
 }
 
-function categoryIconFor(category) {
-  const normalized = normalizeCategoryKey(category);
+function categoryIconFor(itemOrCategory) {
+  const item = itemOrCategory && typeof itemOrCategory === 'object'
+    ? itemOrCategory
+    : { category: itemOrCategory };
+  const haystack = [item.categoryCn, item.metricName, item.metricKey]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+  if (/血常规|白细胞|血红蛋白|血小板|红细胞|血细胞|wbc|hb|plt|blood/.test(haystack)) {
+    return '/assets/ui-refresh/health-icon-blood.png';
+  }
+  if (/肝功能|胆红素|转氨酶|白蛋白|alt|ast|tbil|liver|肝/.test(haystack)) {
+    return '/assets/ui-refresh/health-icon-liver.png';
+  }
+  if (/肾功能|肌酐|尿素|尿酸|kidney|creatinine|肾/.test(haystack)) {
+    return '/assets/ui-refresh/health-icon-kidney.png';
+  }
+  if (/肿瘤|标志物|cea|ca15|ca125|ca19|afp|tumor|marker/.test(haystack)) {
+    return '/assets/ui-refresh/health-icon-tumor.png';
+  }
+  if (/(^|[^a-z])ct([^a-z]|$)|mri|超声|b超|影像|核磁|胸|xray|scan/.test(haystack)) {
+    return '/assets/ui-refresh/recheck-plan-scan.png';
+  }
+  if (/心电|电生理|ecg|ekg/.test(haystack)) {
+    return '/assets/ui-refresh/recheck-plan-stethoscope.png';
+  }
+  if (/病理|pathology/.test(haystack)) {
+    return '/assets/ui-refresh/report-doc.png';
+  }
+  const normalized = normalizeCategoryKey(item.category);
   const map = {
     lab: '/assets/ui-refresh/manual-flask-circle.png',
     exam: '/assets/ui-refresh/recheck-plan-scan.png',
@@ -231,7 +259,7 @@ Page({
     return (items || []).map((item) => ({
       ...item,
       categoryKey: normalizeCategoryKey(item.category),
-      icon: categoryIconFor(item.category),
+      icon: categoryIconFor(item),
       sourceText: item.source === 'custom' ? '自' : '史',
       refDisplay: item.valueType === 'quantitative' ? formatReference(item) : ''
     }));

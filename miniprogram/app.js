@@ -34,7 +34,7 @@ App({
 
   createLayout() {
     try {
-      const system = wx.getSystemInfoSync();
+      const system = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync();
       const menu = wx.getMenuButtonBoundingClientRect();
       const ratio = 750 / system.windowWidth;
       const capsuleBottom = menu && menu.bottom ? menu.bottom : (system.statusBarHeight || 44) + 32;

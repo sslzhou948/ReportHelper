@@ -1,13 +1,97 @@
+.chart-wrap {
+  display: block;
+}
+
+.focus-pill {
+  margin-bottom: 16rpx;
+  padding: 10rpx 18rpx;
+  border-radius: 18rpx;
+  background: var(--hig-fill);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.focus-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.focus-date {
+  color: #5E5A54;
+  font-family: var(--font-num);
+  font-size: 22rpx;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.focus-sep {
+  color: #9A958E;
+  font-size: 22rpx;
+}
+
+.focus-value {
+  color: #1C1C1A;
+  font-family: var(--font-num);
+  font-size: 28rpx;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.focus-value.high,
+.focus-value.positive {
+  color: var(--high);
+}
+
+.focus-value.low {
+  color: var(--low);
+}
+
+.focus-unit {
+  color: #7E7972;
+  font-size: 20rpx;
+}
+
+.focus-badge {
+  flex: 0 0 auto;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  background: var(--hig-ok-soft);
+  color: var(--hig-ok);
+  font-size: 20rpx;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.focus-badge.high,
+.focus-badge.positive {
+  background: var(--high-soft);
+  color: var(--high);
+}
+
+.focus-badge.low {
+  background: var(--low-soft);
+  color: var(--low);
+}
+
 .chart-scroll {
   width: 100%;
   height: 360rpx;
-  border: 1rpx solid var(--border-soft);
+  border: 1rpx solid var(--hig-sep);
   border-radius: 28rpx;
   background: #FFFFFF;
 }
 
 .chart {
-  min-width: 860rpx;
+  min-width: 626rpx;
   height: 356rpx;
   position: relative;
 }
@@ -18,22 +102,22 @@
   top: 40rpx;
   bottom: 72rpx;
   width: 1rpx;
-  background: var(--border-soft);
+  background: var(--hig-sep);
 }
 
 .axis-x {
   position: absolute;
   left: 72rpx;
-  right: 36rpx;
+  right: 24rpx;
   bottom: 72rpx;
   height: 1rpx;
-  background: var(--border-soft);
+  background: var(--hig-sep);
 }
 
 .tick {
   position: absolute;
   left: 0;
-  right: 36rpx;
+  right: 24rpx;
   height: 1rpx;
 }
 
@@ -41,9 +125,11 @@
   position: absolute;
   left: 0;
   top: -12rpx;
-  width: 60rpx;
-  color: var(--ink-3);
+  width: 58rpx;
+  color: #7E7972;
+  font-family: var(--font-num);
   font-size: 20rpx;
+  font-variant-numeric: tabular-nums;
   line-height: 24rpx;
   text-align: right;
 }
@@ -53,95 +139,162 @@
   left: 72rpx;
   right: 0;
   top: 0;
-  border-top: 1rpx solid var(--border-soft);
+  border-top: 1rpx solid var(--hig-sep);
 }
 
 .ref-line {
   position: absolute;
   left: 72rpx;
-  right: 36rpx;
+  right: 24rpx;
   height: 1rpx;
-  border-top: 2rpx dashed var(--primary);
-  opacity: 0.82;
+  border-top: 2rpx dashed var(--hig-ok);
+  opacity: 0.50;
   z-index: 1;
 }
 
 .ref-band {
   position: absolute;
   left: 72rpx;
-  right: 36rpx;
+  right: 24rpx;
   min-height: 4rpx;
-  background: var(--primary-soft);
-  opacity: 0.52;
+  background: rgba(46, 125, 91, 0.10);
+  border-radius: 8rpx;
   z-index: 0;
 }
 
 .ref-label {
   position: absolute;
   right: 0;
-  top: -34rpx;
-  padding: 2rpx 8rpx;
-  border-radius: 10rpx;
-  background: #FFFFFF;
-  color: var(--primary);
-  font-size: 18rpx;
+  top: -32rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 999rpx;
+  background: rgba(236, 247, 241, 0.96);
+  color: var(--hig-ok);
+  font-size: 20rpx;
+  font-weight: 600;
   line-height: 24rpx;
   white-space: nowrap;
 }
 
+.area-slice {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.focus-line {
+  position: absolute;
+  top: 44rpx;
+  bottom: 72rpx;
+  width: 0;
+  border-left: 2rpx dashed rgba(38, 114, 217, 0.35);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.segment {
+  position: absolute;
+  height: 4.5rpx;
+  margin-top: -2.25rpx;
+  transform-origin: left center;
+  border-radius: 3rpx;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.point-hit {
+  position: absolute;
+  width: 56rpx;
+  height: 56rpx;
+  margin-left: -28rpx;
+  margin-top: -28rpx;
+  z-index: 5;
+}
+
+.point-halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  background: rgba(46, 125, 91, 0.18);
+  pointer-events: none;
+}
+
+.point-halo.low {
+  background: rgba(38, 114, 217, 0.20);
+}
+
+.point-halo.high,
+.point-halo.positive {
+  background: rgba(217, 69, 59, 0.20);
+}
+
 .point {
   position: absolute;
-  width: 16rpx;
-  height: 16rpx;
-  margin-left: -8rpx;
-  margin-top: -8rpx;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14rpx;
+  height: 14rpx;
   border-radius: 50%;
-  background: var(--primary);
+  background: var(--hig-ok);
   border: 3rpx solid #FFFFFF;
   box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.12);
-  z-index: 3;
+  pointer-events: none;
 }
 
 .point.latest {
-  width: 22rpx;
-  height: 22rpx;
-  margin-left: -11rpx;
-  margin-top: -11rpx;
+  width: 18rpx;
+  height: 18rpx;
 }
 
-.point-label {
+.point.high,
+.point.positive {
+  background: var(--high);
+}
+
+.point.low {
+  background: var(--low);
+}
+
+.point-label-wrap {
   position: absolute;
   z-index: 4;
   width: 72rpx;
   margin-left: -36rpx;
-  margin-top: -38rpx;
+  margin-top: -40rpx;
+  pointer-events: none;
+}
+
+.point-label {
   padding: 2rpx 6rpx;
   border-radius: 10rpx;
-  background: rgba(255, 255, 255, 0.82);
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.88);
+  color: #5E5A54;
+  font-family: var(--font-num);
   font-size: 20rpx;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   line-height: 24rpx;
   text-align: center;
   white-space: nowrap;
 }
 
-.point.high,
-.segment.high {
-  background: var(--high);
+.point-label-wrap.selected .point-label {
+  font-size: 22rpx;
+  font-weight: 700;
 }
 
-.point.low,
-.segment.low {
-  background: var(--low);
+.point-label-wrap.selected.low .point-label {
+  color: var(--low);
 }
 
-.segment {
-  position: absolute;
-  height: 4rpx;
-  transform-origin: left center;
-  background: var(--primary);
-  border-radius: 2rpx;
-  z-index: 2;
+.point-label-wrap.selected.high .point-label,
+.point-label-wrap.selected.positive .point-label {
+  color: var(--high);
 }
 
 .axis-label {
@@ -150,6 +303,14 @@
   width: 80rpx;
   margin-left: -40rpx;
   text-align: center;
+  font-family: var(--font-num);
   font-size: 20rpx;
-  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  color: #7E7972;
+  white-space: nowrap;
+}
+
+.axis-label.selected {
+  color: #1C1C1A;
+  font-weight: 600;
 }

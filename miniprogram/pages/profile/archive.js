@@ -1,5 +1,6 @@
 const { api } = require('../../utils/api');
 const { showApiErrorFeedback } = require('../../utils/error');
+const { safeNavigateBack } = require('../../utils/navigation');
 
 const genderOptions = [
   { label: '\u5973', value: 'F' },
@@ -96,7 +97,7 @@ Page({
     });
   },
   goBack() {
-    wx.navigateBack();
+    safeNavigateBack('/pages/profile/index');
   },
   inputField(event) {
     const key = event.currentTarget.dataset.key;

@@ -1,3 +1,24 @@
 <view class="home-sparkline">
-  <canvas type="2d" class="home-sparkline-canvas"></canvas>
+  <view
+    wx:for="{{areaSlices}}"
+    wx:key="id"
+    class="spark-area"
+    style="left: {{item.left}}rpx; top: {{item.top}}rpx; width: {{item.width}}rpx; height: {{item.height}}rpx; background: linear-gradient(180deg, {{areaStart}} 0%, rgba(255, 255, 255, 0) 100%);"
+  ></view>
+  <view
+    wx:for="{{segments}}"
+    wx:key="id"
+    class="spark-seg"
+    style="left: {{item.left}}rpx; top: {{item.top}}rpx; width: {{item.width}}rpx; background: {{color}}; transform: rotate({{item.angle}}deg);"
+  ></view>
+  <view
+    wx:if="{{endPoint}}"
+    class="spark-halo"
+    style="left: {{endPoint.left}}rpx; top: {{endPoint.top}}rpx; background: {{halo}};"
+  ></view>
+  <view
+    wx:if="{{endPoint}}"
+    class="spark-dot"
+    style="left: {{endPoint.left}}rpx; top: {{endPoint.top}}rpx; background: {{color}};"
+  ></view>
 </view>

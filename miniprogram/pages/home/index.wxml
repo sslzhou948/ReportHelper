@@ -1,6 +1,5 @@
 <view class="page page-tab home-ref-page">
   <view class="home-ref-hero" style="--safe-top: {{layout.homeBannerPaddingTop}}rpx; --layout-banner-min: {{layout.homeBannerMinHeight}}rpx;">
-    <image class="hero-leaves" src="/assets/ui-refresh/hero-leaves.png" mode="aspectFit" />
     <view class="home-head">
       <view class="profile-chip" bindtap="openSwitcher">
         <image class="avatar-img" src="/assets/ui-refresh/avatar-mom.png" mode="aspectFill" />
@@ -9,7 +8,7 @@
       </view>
     </view>
     <view class="greeting">{{greetingText}}</view>
-    <view class="hero-summary">最近30天 · {{alertMetrics.length}}项需关注 · {{reports.length}}份报告</view>
+    <view class="hero-summary">最近 30 天 · {{alertMetrics.length}} 项需关注 · {{recentReportCount}} 份报告</view>
   </view>
 
   <network-banner offline="{{networkOffline}}" bind:retry="retryAfterNetwork" />
@@ -27,19 +26,21 @@
   </view>
 
   <view class="pad home-main-card">
-    <view class="upload-cta" bindtap="goRecord">
-      <image class="upload-icon-img" src="/assets/ui-refresh/plus-soft.png" mode="aspectFit" />
-      <view class="flex">
-        <view class="upload-title">新增健康记录</view>
-        <view class="upload-sub">拍照识别 / 手动录入</view>
+    <view class="home-action-bar">
+      <view class="home-action-primary" bindtap="goUpload">
+        <image class="action-btn-icon" src="/assets/ui-refresh/home-camera-white.png" mode="aspectFit" />
+        <text>拍照识别报告</text>
       </view>
-      <view class="upload-arrow">›</view>
+      <view class="home-action-secondary" bindtap="goManual">
+        <image class="action-btn-icon" src="/assets/ui-refresh/home-edit-ink.png" mode="aspectFit" />
+        <text>手动录入</text>
+      </view>
     </view>
   </view>
 
   <view wx:if="{{nextPlan}}" class="pad recheck-wrap">
     <view class="recheck-card" bindtap="goRecheck">
-      <image class="recheck-icon-img" src="/assets/ui-refresh/recheck-icon.png" mode="aspectFit" />
+      <image class="recheck-icon-img" src="/assets/ui-refresh/recheck-icon.png" mode="aspectFill" />
       <view class="flex">
         <view class="recheck-title">距下次复查还有 <text>{{daysToNext}}</text> 天</view>
         <view class="recheck-sub">{{nextPlan.date}} · {{nextPlan.hospital}} · {{nextPlan.type}}</view>
@@ -54,12 +55,17 @@
   </view>
   <scroll-view scroll-x class="metric-scroll">
     <view wx:for="{{pinnedMetrics}}" wx:key="metricKey" class="metric-card" data-key="{{item.metricKey}}" bindtap="goMetric">
-      <view class="metric-name">{{item.metricName}}</view>
-      <view class="metric-value {{item.lastTone}}">
-        <text wx:if="{{item.valueType === 'qualitative'}}">{{item.lastValueQualitative}}</text>
-        <text wx:else>{{item.lastValueNumeric}}</text>
+      <view class="metric-card-head">
+        <view class="metric-name">{{item.metricName}}</view>
+        <view class="metric-status {{item.lastTone}}">{{item.statusText}}</view>
       </view>
-      <view wx:if="{{item.unit}}" class="metric-unit">{{item.unit}}</view>
+      <view class="metric-value-row">
+        <view class="metric-value {{item.lastTone}}">
+          <text wx:if="{{item.valueType === 'qualitative'}}">{{item.lastValueQualitative}}</text>
+          <text wx:else>{{item.lastValueNumeric}}</text>
+        </view>
+        <view wx:if="{{item.unit}}" class="metric-unit-inline">{{item.unit}}</view>
+      </view>
       <view class="metric-sparkline">
         <home-sparkline sparkline="{{item.sparkline}}"></home-sparkline>
       </view>
@@ -77,12 +83,12 @@
   <view class="pad">
     <view class="report-list">
       <view wx:for="{{reports}}" wx:key="id" class="report-row" data-id="{{item.id}}" bindtap="goReport">
-        <image class="report-icon-img" src="/assets/ui-refresh/report-doc.png" mode="aspectFit" />
+        <image class="report-icon-img" src="{{item.icon || '/assets/ui-refresh/report-doc.png'}}" mode="aspectFill" />
         <view class="report-main">
           <view class="report-title" title="{{item.fullType}}">{{item.fullType}}</view>
           <view class="report-sub">{{item.displayDate}} · {{item.displayHospital}}</view>
         </view>
-        <view wx:if="{{item.abnormalCount > 0}}" class="abnormal">{{item.abnormalCount}}项异常</view>
+        <view wx:if="{{item.abnormalCount > 0}}" class="abnormal">{{item.abnormalCount}} 项异常</view>
         <view wx:else class="normal-pill">正常</view>
         <view class="arrow">›</view>
       </view>
@@ -110,7 +116,7 @@
   <profile-switcher
     visible="{{switcherVisible}}"
     profiles="{{profiles}}"
-    currentProfileId="{{profile.id}}"
+    currentProfileId="{{profile ? profile.id : ''}}"
     bind:close="closeSwitcher"
     bind:switch="switchProfile"
     bind:add="addProfile"

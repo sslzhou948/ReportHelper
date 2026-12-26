@@ -126,7 +126,7 @@
   <view class="pad">
     <view class="card template-list-card">
       <view wx:for="{{filteredItems}}" wx:key="metricKey" class="row metric-row" data-key="{{item.metricKey}}" bindtap="openMetric">
-        <image class="metric-icon" src="{{item.icon}}" mode="aspectFit" />
+        <image class="metric-icon" src="{{item.icon}}" mode="aspectFill" />
         <view class="flex">
           <view class="metric-name">{{item.metricName}}</view>
           <view class="metric-meta">{{item.categoryCn}}<text wx:if="{{item.unit}}"> · {{item.unit}}</text><text wx:if="{{item.refDisplay && item.refDisplay !== '--'}}"> · {{item.refDisplay}}</text><text wx:if="{{item.measureCount}}"> · 已记录 {{item.measureCount}} 次</text></view>

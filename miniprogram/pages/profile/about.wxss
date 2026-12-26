@@ -2,6 +2,15 @@
   text-align: center;
 }
 
+.app-mark-img {
+  width: 120rpx;
+  height: 120rpx;
+  margin: 0 auto;
+  border-radius: 28rpx;
+  overflow: hidden;
+  display: block;
+}
+
 .app-mark {
   width: 96rpx;
   height: 96rpx;

@@ -1,3 +1,5 @@
+const { safeNavigateBack } = require('../../utils/navigation');
+
 const HELP_ITEMS = [
   {
     id: 'abnormal',
@@ -50,7 +52,7 @@ Page({
     emptyText: '没有找到相关说明'
   },
   goBack() {
-    wx.navigateBack();
+    safeNavigateBack('/pages/profile/index');
   },
   onSearchInput(event) {
     const keyword = event.detail.value || '';
@@ -68,7 +70,7 @@ Page({
       content: item.detail,
       showCancel: false,
       confirmText: '知道了',
-      confirmColor: '#5A7A5A'
+      confirmColor: '#C2593A'
     });
   }
 });

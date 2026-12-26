@@ -1,10 +1,12 @@
+const { safeNavigateBack } = require('../../utils/navigation');
+
 Page({
   data: {
     text: '',
     contact: ''
   },
   goBack() {
-    wx.navigateBack();
+    safeNavigateBack('/pages/profile/index');
   },
   onText(event) {
     this.setData({ text: event.detail.value });

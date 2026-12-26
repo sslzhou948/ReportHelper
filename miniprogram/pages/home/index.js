@@ -287,6 +287,7 @@ Page({
     profile: null,
     profiles: [],
     reports: [],
+    recentReportCount: 0,
     pinnedMetrics: [],
     alertMetrics: [],
     alertSummaryText: '',
@@ -336,6 +337,9 @@ Page({
         pendingOcrTask,
         pinnedMetrics: pinnedMetricRows.map((metric, index) => ({
           ...metric,
+          statusText: metric.lastTone === 'low'
+            ? '偏低'
+            : (metric.lastTone === 'high' || metric.lastTone === 'positive' ? '偏高' : '正常'),
           sparkline: buildHomeSparkline(sparklineRows[index], metric)
         }))
       }));
@@ -343,17 +347,40 @@ Page({
       if (!finishSlowLoading(this, loadingToken)) return;
       const nextPlan = recheck.nextPlan || null;
       const alertMetrics = recentSnapshots.filter((item) => isAbnormalTone(item.lastTone)).slice(0, HOME_ALERT_METRIC_LIMIT);
+      const alertWindow = recentAlertQuery();
+      const recentReportCount = reports.filter((report) => {
+        const date = String(report.reportDate || '').slice(0, 10);
+        return date && date >= alertWindow.since && date <= alertWindow.until;
+      }).length;
       this.setData({
         profile,
         profiles,
-        reports: reports.slice(0, HOME_RECENT_REPORT_LIMIT).map((report) => ({
-          ...report,
-          displayType: reportDisplayType(report),
-          displayHospital: reportDisplayHospital(report),
-          fullType: reportFullType(report),
-          fullHospital: report.hospital || '待确认医院',
-          displayDate: formatMonthDay(report.reportDate)
-        })),
+        recentReportCount,
+        reports: reports.slice(0, HOME_RECENT_REPORT_LIMIT).map((report) => {
+          const fullType = reportFullType(report);
+          const typeProbe = `${report.typeKey || ''} ${report.canonicalTypeName || ''} ${report.type || ''} ${fullType}`.toLowerCase();
+          let icon = '/assets/ui-refresh/report-doc.png';
+          if (/(^|[^a-z])ct([^a-z]|$)|核磁|mri|超声|彩超|b超|影像|放射|x线|胸片/i.test(typeProbe)) {
+            icon = '/assets/ui-refresh/recheck-plan-scan.png';
+          } else if (/liver|肝/i.test(typeProbe)) {
+            icon = '/assets/ui-refresh/health-icon-liver.png';
+          } else if (/kidney|肾/i.test(typeProbe)) {
+            icon = '/assets/ui-refresh/health-icon-kidney.png';
+          } else if (/tumor|marker|肿瘤|标志物|cea/i.test(typeProbe)) {
+            icon = '/assets/ui-refresh/health-icon-tumor.png';
+          } else if (/blood|血常规/i.test(typeProbe)) {
+            icon = '/assets/ui-refresh/health-icon-blood.png';
+          }
+          return {
+            ...report,
+            displayType: reportDisplayType(report),
+            displayHospital: reportDisplayHospital(report),
+            fullType,
+            fullHospital: report.hospital || '待确认医院',
+            displayDate: formatMonthDay(report.reportDate),
+            icon
+          };
+        }),
         pinnedMetrics,
         alertMetrics,
         alertSummaryText: formatAlertSummary(alertMetrics),
@@ -401,10 +428,12 @@ Page({
   },
 
   addProfile() {
+    this.setData({ switcherVisible: false });
     wx.navigateTo({ url: '/pages/profile/add' });
   },
 
   editProfile(event) {
+    this.setData({ switcherVisible: false });
     wx.navigateTo({ url: `/pages/profile/archive?profileId=${event.detail.profileId}` });
   },
 
@@ -414,6 +443,10 @@ Page({
 
   goRecord() {
     wx.navigateTo({ url: '/pages/record/new' });
+  },
+
+  goManual() {
+    wx.navigateTo({ url: '/pages/profile/custom-metrics?mode=select' });
   },
 
   goRecheck() {

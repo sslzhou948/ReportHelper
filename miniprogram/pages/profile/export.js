@@ -1,5 +1,6 @@
 const { api } = require('../../utils/api');
 const { showApiErrorToast } = require('../../utils/error');
+const { safeNavigateBack } = require('../../utils/navigation');
 
 Page({
   data: {
@@ -9,7 +10,7 @@ Page({
   },
 
   goBack() {
-    wx.navigateBack();
+    safeNavigateBack('/pages/profile/index');
   },
 
   exportData() {

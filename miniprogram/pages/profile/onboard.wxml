@@ -1,15 +1,27 @@
-<view class="page onboard-page">
+<view class="page onboard-page {{state === 'guest' ? 'onboard-guest-page' : ''}}">
   <view wx:if="{{state === 'guest'}}" class="guest-state">
     <view class="guest-visual">
-      <image class="guest-visual-image" src="/assets/onboarding/login-hero-option1.jpg" mode="widthFix" />
+      <image class="guest-visual-image" src="/assets/onboarding/login-hero-option1.jpg" mode="aspectFill" />
+      <view class="guest-brand-overlay">
+        <view class="guest-brand-title">AI 智能病例夹</view>
+        <view class="guest-brand-sub">把每一次检查，整理成安心的轨迹</view>
+      </view>
     </view>
 
-    <view class="guest-login-card card card-pad">
-      <view class="login-card-mark">
-        <image class="login-card-emblem" src="/assets/onboarding/login-card-emblem.png" mode="aspectFit" />
+    <view class="guest-login-card">
+      <view class="login-sheet-handle"></view>
+      <view class="login-card-head">
+        <image class="login-card-emblem" src="/assets/onboarding/login-card-emblem.png" mode="aspectFill" />
+        <view class="login-card-head-copy">
+          <view class="login-card-title">登录后开启智能复查档案</view>
+          <view class="login-card-copy">安全保存检查报告、健康指标和复查计划</view>
+        </view>
       </view>
-      <view class="login-card-title">登录后开启智能复查档案</view>
-      <view class="login-card-copy">安全保存检查报告、健康指标和复查计划</view>
+      <view class="login-feature-pills">
+        <view class="login-feature-pill">AI 拍照建档</view>
+        <view class="login-feature-pill">指标趋势追踪</view>
+        <view class="login-feature-pill">复查贴心提醒</view>
+      </view>
       <view class="login-card-divider"></view>
       <view class="agreement-row" bindtap="toggleAgree">
         <view class="checkbox {{agreementClass}}">{{agreed ? '✓' : ''}}</view>
@@ -20,7 +32,8 @@
           <text class="agreement-link" catchtap="openPrivacy">隐私政策</text>
         </view>
       </view>
-      <view class="btn mt-12 {{loggingIn ? 'disabled' : ''}}" bindtap="login">{{loggingIn ? '登录中...' : '微信登录并继续'}}</view>
+      <view class="btn login-cta {{loggingIn ? 'disabled' : ''}}" bindtap="login">{{loggingIn ? '登录中...' : '微信登录并继续'}}</view>
+      <view class="login-footnote">数据仅保存在授权档案 · 随时可导出与管理</view>
     </view>
   </view>
 
@@ -35,7 +48,7 @@
         <view class="sub mt-8">请选择这份档案是为自己还是为亲属创建，下一步补充姓名和基础信息。</view>
       </view>
       <view class="choice card card-pad mt-12" bindtap="createSelfProfile">
-        <view class="choice-icon">我</view>
+        <image class="choice-icon-img" src="/assets/ui-refresh/onboard-self-icon.png" mode="aspectFill" />
         <view class="flex">
           <view class="body strong">为我自己</view>
           <view class="tiny">管理自己的健康数据</view>
@@ -43,7 +56,7 @@
         <view class="arrow">›</view>
       </view>
       <view class="choice card card-pad mt-12" bindtap="createFamilyProfile">
-        <view class="choice-icon warm">亲</view>
+        <image class="choice-icon-img" src="/assets/ui-refresh/avatar-mom.png" mode="aspectFill" />
         <view class="flex">
           <view class="body strong">为我的亲属</view>
           <view class="tiny">帮助家人管理报告与复查</view>

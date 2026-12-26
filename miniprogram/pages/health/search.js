@@ -3,6 +3,7 @@ const { formatMonthDay } = require('../../utils/date');
 const { showApiErrorToast } = require('../../utils/error');
 const { normalizeMetricCategory } = require('../../utils/metric-category');
 const { isProfileRequiredError } = require('../../utils/profile');
+const { safeNavigateBack } = require('../../utils/navigation');
 
 const CATEGORY_ICONS = {
   blood_routine: '/assets/ui-refresh/health-icon-blood.png',
@@ -88,7 +89,7 @@ Page({
     });
   },
   goBack() {
-    wx.navigateBack();
+    safeNavigateBack('/pages/health/index');
   },
   goMetric(event) {
     wx.navigateTo({ url: `/pages/health/metric-detail?metricKey=${event.currentTarget.dataset.key}` });

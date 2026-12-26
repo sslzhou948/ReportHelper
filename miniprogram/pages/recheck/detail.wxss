@@ -1,5 +1,5 @@
 .page {
-  background: #F7F5F2;
+  background: #F7F5F0;
   color: #24211D;
   padding-bottom: calc(42rpx + env(safe-area-inset-bottom));
 }
@@ -9,7 +9,7 @@
   top: auto;
   min-height: 174rpx;
   padding: 110rpx 32rpx 18rpx;
-  background: #F7F5F2;
+  background: #F7F5F0;
   border-bottom: 0;
   box-shadow: none;
 }
@@ -104,8 +104,8 @@
   height: 58rpx;
   padding: 0 28rpx;
   border-radius: 29rpx;
-  background: #E7EEE5;
-  color: #527858;
+  background: #FBF0EB;
+  color: #C2593A;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -150,9 +150,9 @@
 }
 
 .todo-box.done {
-  background: #527858;
-  border-color: #527858;
-  box-shadow: 0 4rpx 10rpx rgba(50, 76, 51, 0.12);
+  background: #C2593A;
+  border-color: #C2593A;
+  box-shadow: 0 4rpx 10rpx rgba(194, 89, 58, 0.16);
 }
 
 .todo-swipe-content {
@@ -190,7 +190,7 @@
   padding: 0 28rpx;
   border: 2rpx dashed #D0C9BF;
   border-radius: 18rpx;
-  color: #527858;
+  color: #C2593A;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -267,8 +267,8 @@
   height: 54rpx;
   padding: 0 22rpx;
   border-radius: 18rpx;
-  background: #E7EEE5;
-  color: #527858;
+  background: #FBF0EB;
+  color: #C2593A;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -305,8 +305,8 @@
   height: 56rpx;
   line-height: 56rpx;
   border-radius: 18rpx;
-  background: #E7EEE5;
-  color: #527858;
+  background: #FBF0EB;
+  color: #C2593A;
   font-size: 24rpx;
   font-weight: 600;
   text-align: center;

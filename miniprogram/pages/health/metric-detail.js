@@ -1,6 +1,7 @@
 const { api } = require('../../utils/api');
 const { addDays, formatDate } = require('../../utils/date');
 const { showApiErrorToast } = require('../../utils/error');
+const { safeNavigateBack } = require('../../utils/navigation');
 const { formatReference: formatReferenceValue, hasNumericReference, toNumberOrNull } = require('../../utils/reference-range');
 
 const PINNED_TOAST = '\u5df2\u52a0\u5165\u5173\u6ce8';
@@ -195,7 +196,7 @@ Page({
     });
   },
   goBack() {
-    wx.navigateBack();
+    safeNavigateBack('/pages/health/index');
   },
   switchRange(event) {
     const range = normalizeRangeKey(event.currentTarget.dataset.range);

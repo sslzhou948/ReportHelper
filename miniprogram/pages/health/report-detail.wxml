@@ -2,7 +2,7 @@
   <view class="nav">
     <view class="nav-side left" bindtap="goBack">‹ 返回</view>
     <view class="nav-title">{{report.type}}报告</view>
-    <view class="nav-side right" bindtap="showEdit">编辑</view>
+    <view class="nav-side right"></view>
   </view>
   <view class="pad mt-12">
     <view class="card card-pad">
@@ -11,7 +11,7 @@
         <hh-pill wx:if="{{report.abnormalCount > 0}}" tone="high">{{report.abnormalCount}} 项异常</hh-pill>
       </view>
       <view class="sub mt-8">{{report.reportDate}}</view>
-      <view class="report-tags">
+      <view wx:if="{{(report.canonicalTypeName && report.canonicalTypeName !== report.type) || report.modality === 'imaging' || report.examPart || report.analysisPolicy === 'view_only'}}" class="report-tags">
         <view wx:if="{{report.canonicalTypeName && report.canonicalTypeName !== report.type}}" class="tag">归一：{{report.canonicalTypeName}}</view>
         <view wx:if="{{report.modality === 'imaging'}}" class="tag">影像报告</view>
         <view wx:if="{{report.examPart}}" class="tag">{{report.examPart}}</view>
@@ -36,7 +36,7 @@
             <view class="{{item.valueType === 'text' ? 'text-metric-value' : 'metric-value'}} {{item.tone}}">{{item.valueNumeric || item.valueQualitative}}</view>
             <view class="tiny">{{item.unit}}</view>
           </view>
-          <view wx:if="{{item.valueType !== 'text'}}" class="trend-icon">趋</view>
+          <view wx:if="{{item.valueType !== 'text'}}" class="trend-chevron">›</view>
         </view>
       </view>
     </view>

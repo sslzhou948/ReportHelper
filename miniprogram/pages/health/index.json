@@ -1,7 +1,7 @@
 {
-  "backgroundColor": "#5A7A5A",
-  "backgroundColorTop": "#5A7A5A",
-  "backgroundColorBottom": "#EDEAE4",
+  "backgroundColor": "#F7F5F0",
+  "backgroundColorTop": "#F7F5F0",
+  "backgroundColorBottom": "#F7F5F0",
   "usingComponents": {
     "network-banner": "/components/network-banner/network-banner",
     "loading-slow-banner": "/components/loading-slow-banner/loading-slow-banner"

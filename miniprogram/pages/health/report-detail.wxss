@@ -1,11 +1,23 @@
 .page {
-  background: #F7F5F2;
+  background: var(--hig-canvas);
   padding-bottom: calc(168rpx + env(safe-area-inset-bottom));
 }
 
 .nav {
-  background: #FFFFFF;
+  position: relative;
+  top: auto;
+  min-height: 186rpx;
+  padding: 122rpx 32rpx 18rpx;
+  background: var(--hig-canvas);
   border-bottom: 0;
+  box-shadow: none;
+}
+
+.nav-side.left {
+  color: var(--hig-accent);
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .report-head {
@@ -16,13 +28,19 @@
 }
 
 .pad {
-  padding: 0 22rpx;
+  padding: 0 32rpx;
+}
+
+.section-title {
+  padding: 0 32rpx;
+  font-size: 32rpx;
+  color: #1C1C1A;
 }
 
 .pad > .card {
-  border-radius: 22rpx;
-  border-color: #E7E1D9;
-  box-shadow: 0 8rpx 24rpx rgba(42, 39, 34, 0.055);
+  border-radius: 36rpx;
+  border: 1rpx solid var(--hig-sep);
+  box-shadow: var(--hig-card-shadow);
 }
 
 .card-pad {
@@ -30,55 +48,54 @@
 }
 
 .nav-title {
+  color: #1C1C1A;
+  font-size: 34rpx;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .strong {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .report-tags {
   margin-top: 16rpx;
   display: flex;
   flex-wrap: wrap;
-  gap: 12rpx;
+  gap: 10rpx;
 }
 
 .tag {
   height: 38rpx;
-  padding: 0 16rpx;
-  border-radius: 8rpx;
-  background: #EAF0E7;
-  color: #527858;
+  padding: 0 14rpx;
+  border-radius: 10rpx;
+  background: var(--hig-accent-soft);
+  color: var(--hig-accent);
   display: flex;
   align-items: center;
-  font-size: 24rpx;
+  font-size: 22rpx;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .tag.muted {
-  background: #F1EEE8;
-  color: var(--ink-2);
-}
-
-.metric-row.low {
-  background: #FFFFFF;
-}
-
-.metric-row.high,
-.metric-row.positive {
-  background: #FFFFFF;
+  background: var(--hig-fill);
+  color: #5E5A54;
 }
 
 .metric-row {
   min-height: 112rpx;
-  padding: 22rpx 30rpx;
-  border-bottom-color: #E7E1D9;
+  padding: 22rpx 28rpx;
+  border-bottom-color: var(--hig-sep);
+  background: #FFFFFF;
 }
 
 .metric-value {
-  font-size: 30rpx;
+  font-family: var(--font-num);
+  font-size: 32rpx;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .metric-name-line {
@@ -92,9 +109,9 @@
   flex: 0 0 auto;
   width: 24rpx;
   height: 32rpx;
-  color: #17130F;
+  color: #1C1C1A;
   font-size: 24rpx;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 32rpx;
   text-align: center;
   transform: translateY(1rpx);
@@ -122,17 +139,11 @@
   color: var(--high);
 }
 
-.trend-icon {
-  width: 44rpx;
-  height: 44rpx;
-  border-radius: 14rpx;
-  background: #EAF0E7;
-  color: #527858;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22rpx;
-  font-weight: 700;
+.trend-chevron {
+  flex: 0 0 auto;
+  color: #9A958E;
+  font-size: 34rpx;
+  line-height: 1;
 }
 
 .finding-row {
@@ -140,7 +151,7 @@
   grid-template-columns: 16rpx 1fr;
   gap: 16rpx;
   padding: 16rpx 0;
-  border-bottom: 1rpx solid var(--border-soft);
+  border-bottom: 1rpx solid var(--hig-sep);
 }
 
 .finding-row:last-child {
@@ -151,7 +162,7 @@
   width: 12rpx;
   height: 12rpx;
   border-radius: 6rpx;
-  background: var(--primary);
+  background: var(--hig-accent);
   margin-top: 12rpx;
 }
 
@@ -160,28 +171,31 @@
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 20rpx 22rpx calc(20rpx + env(safe-area-inset-bottom));
-  background: #FFFFFF;
-  border-top: 1rpx solid #E7E1D9;
+  padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: rgba(247, 245, 240, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1rpx solid var(--hig-sep);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20rpx;
 }
 
 .bottom-actions .btn {
-  height: 72rpx;
-  border-radius: 14rpx;
-  font-size: 30rpx;
+  height: 84rpx;
+  border-radius: 24rpx;
+  font-size: 28rpx;
+  font-weight: 600;
 }
 
 .bottom-actions .btn.secondary {
   background: #FFFFFF;
-  border-color: #527858;
-  color: #527858;
+  border-color: var(--hig-accent);
+  color: var(--hig-accent);
 }
 
 .bottom-actions .btn.danger {
   background: #FFFFFF;
-  border: 2rpx solid #D84D43;
-  color: #D84D43;
+  border: 2rpx solid var(--high);
+  color: var(--high);
 }

@@ -11,7 +11,7 @@
       <view class="guide-step">
         <view class="guide-number">1</view>
         <view class="guide-line"></view>
-        <image class="guide-icon" src="/assets/ui-refresh/guide-camera.png" mode="aspectFit" />
+        <image class="guide-icon" src="/assets/ui-refresh/guide-camera.png" mode="aspectFill" />
         <view class="guide-copy">
           <view class="guide-step-title">拍照或从相册选择报告</view>
           <view class="guide-step-sub">支持拍照上传或从相册选择图片</view>
@@ -20,7 +20,7 @@
       <view class="guide-step">
         <view class="guide-number">2</view>
         <view class="guide-line"></view>
-        <image class="guide-icon" src="/assets/ui-refresh/guide-checklist.png" mode="aspectFit" />
+        <image class="guide-icon" src="/assets/ui-refresh/guide-checklist.png" mode="aspectFill" />
         <view class="guide-copy">
           <view class="guide-step-title">核对识别结果，修正不确定项</view>
           <view class="guide-step-sub">系统识别后请逐项核对，可手动修正</view>
@@ -28,7 +28,7 @@
       </view>
       <view class="guide-step last">
         <view class="guide-number">3</view>
-        <image class="guide-icon" src="/assets/ui-refresh/guide-chart.png" mode="aspectFit" />
+        <image class="guide-icon" src="/assets/ui-refresh/guide-chart.png" mode="aspectFill" />
         <view class="guide-copy">
           <view class="guide-step-title">在健康数据里按指标或时间查看</view>
           <view class="guide-step-sub">自动统计异常和趋势，随时掌握变化</view>
@@ -50,7 +50,7 @@
     </view>
 
     <view class="guide-footer">
-      <image class="footer-icon" src="/assets/ui-refresh/profile-guide.png" mode="aspectFit" />
+      <image class="footer-icon" src="/assets/ui-refresh/profile-guide.png" mode="aspectFill" />
       <text>我的病例夹</text>
     </view>
   </view>

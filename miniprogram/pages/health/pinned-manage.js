@@ -2,6 +2,7 @@ const { api } = require('../../utils/api');
 const { showApiErrorToast } = require('../../utils/error');
 const { normalizeMetricCategory } = require('../../utils/metric-category');
 const { isProfileRequiredError } = require('../../utils/profile');
+const { safeNavigateBack } = require('../../utils/navigation');
 
 const PINNED_LIMIT = 8;
 const CATEGORY_ICONS = {
@@ -64,7 +65,7 @@ Page({
     });
   },
   goBack() {
-    wx.navigateBack();
+    safeNavigateBack('/pages/health/index');
   },
   toggle(event) {
     const key = event.currentTarget.dataset.key;

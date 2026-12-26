@@ -5,7 +5,10 @@ Component({
       type: Array,
       value: []
     },
-    currentProfileId: String
+    currentProfileId: {
+      type: String,
+      value: ''
+    }
   },
   data: {
     manage: false

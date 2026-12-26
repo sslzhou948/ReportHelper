@@ -59,7 +59,7 @@ Page({
     });
   },
   goBack() {
-    wx.navigateBack();
+    backToHealth();
   },
   goMetric(event) {
     if (event.currentTarget.dataset.valueType === 'text') return;

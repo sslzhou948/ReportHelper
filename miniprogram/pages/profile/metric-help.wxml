@@ -19,7 +19,7 @@
     <view wx:if="{{filteredGroups.length}}" class="metric-help-card">
       <view wx:for="{{filteredGroups}}" wx:key="id" class="metric-help-row" data-id="{{item.id}}" bindtap="openHelp">
         <view class="metric-icon-wrap">
-          <image class="metric-help-icon" src="{{item.icon}}" mode="aspectFit" />
+          <image class="metric-help-icon" src="{{item.icon}}" mode="aspectFill" />
         </view>
         <view class="metric-help-copy">
           <view class="metric-help-title">{{item.name}}</view>

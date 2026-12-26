@@ -1,11 +1,40 @@
-.home-sparkline,
-.home-sparkline-canvas {
+.home-sparkline {
+  position: relative;
   display: block;
   width: 186rpx;
   height: 44rpx;
+  overflow: hidden;
 }
 
-.home-sparkline {
-  position: relative;
-  overflow: hidden;
+.spark-area {
+  position: absolute;
+  pointer-events: none;
+}
+
+.spark-seg {
+  position: absolute;
+  height: 4.5rpx;
+  margin-top: -2.25rpx;
+  border-radius: 3rpx;
+  transform-origin: left center;
+}
+
+.spark-halo {
+  position: absolute;
+  width: 22rpx;
+  height: 22rpx;
+  margin-left: -11rpx;
+  margin-top: -11rpx;
+  border-radius: 50%;
+}
+
+.spark-dot {
+  position: absolute;
+  width: 12rpx;
+  height: 12rpx;
+  margin-left: -6rpx;
+  margin-top: -6rpx;
+  border-radius: 50%;
+  border: 2rpx solid #FFFFFF;
+  box-sizing: border-box;
 }

@@ -117,8 +117,8 @@
   flex: 1;
   height: 72rpx;
   border-radius: 12rpx;
-  border-color: #527858;
-  color: #527858;
+  border-color: #C2593A;
+  color: #C2593A;
   font-size: 27rpx;
   font-weight: 600;
   box-shadow: none;
@@ -475,7 +475,7 @@
   bottom: 0;
   z-index: 30;
   padding: 22rpx 32rpx calc(22rpx + env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, rgba(247, 245, 242, 0) 0%, #F7F5F2 26%);
+  background: linear-gradient(180deg, rgba(247, 245, 240, 0) 0%, #F7F5F0 26%);
   border-top: 0;
   box-shadow: none;
 }
@@ -491,7 +491,7 @@
 }
 
 .upload-ref-page {
-  background: #F7F5F2;
+  background: #F7F5F0;
   color: #24211D;
 }
 
@@ -500,7 +500,7 @@
   top: auto;
   min-height: 186rpx;
   padding: 122rpx 32rpx 20rpx;
-  background: #F7F5F2;
+  background: #F7F5F0;
   border-bottom: 0;
   box-shadow: none;
 }
@@ -518,7 +518,7 @@
 }
 
 .upload-nav .nav-side.right {
-  color: #527858;
+  color: #C2593A;
 }
 
 .edit-top {
@@ -569,7 +569,7 @@
   width: 32rpx;
   height: 32rpx;
   border-radius: 16rpx;
-  background: #527858;
+  background: #C2593A;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -608,15 +608,15 @@
 .bottom-action .btn {
   height: 88rpx;
   border-radius: 18rpx;
-  background: linear-gradient(145deg, #638965 0%, #527858 100%);
+  background: linear-gradient(145deg, #C2593A 0%, #C2593A 100%);
   font-size: 31rpx;
   font-weight: 700;
-  box-shadow: 0 8rpx 18rpx rgba(50, 76, 51, 0.14);
+  box-shadow: 0 8rpx 18rpx rgba(194, 89, 58, 0.18);
 }
 
 .bottom-action .btn.secondary {
   background: #FFFFFF;
-  border: 2rpx solid #527858;
-  color: #527858;
+  border: 2rpx solid #C2593A;
+  color: #C2593A;
   box-shadow: none;
 }

@@ -1,4 +1,5 @@
 const { api } = require('../../utils/api');
+const { safeNavigateBack } = require('../../utils/navigation');
 
 const PROVIDER_LABELS = ['OpenAI 兼容'];
 const PRESETS = [
@@ -108,7 +109,7 @@ Page({
     history: []
   },
   goBack() {
-    wx.navigateBack();
+    safeNavigateBack('/pages/profile/index');
   },
   adminRequestConfig(config = {}) {
     return {
@@ -315,7 +316,7 @@ Page({
       title: '恢复上一版配置',
       content: '恢复后会立即影响新的 AI 识别任务，当前正在处理的任务不受影响。',
       confirmText: '恢复',
-      confirmColor: '#5A7A5A',
+      confirmColor: '#C2593A',
       success: (res) => {
         if (!res.confirm) return;
         this.setData({

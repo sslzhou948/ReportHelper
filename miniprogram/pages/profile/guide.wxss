@@ -4,15 +4,15 @@
 
 .guide-card {
   padding: 26rpx 28rpx 22rpx;
-  border: 1rpx solid #d5dbd1;
+  border: 1rpx solid #E6D9D0;
   border-radius: 26rpx;
-  background: #fbfcf8;
+  background: #FFFDF9;
   box-shadow: 0 2rpx 10rpx rgba(60, 54, 48, 0.025);
 }
 
 .guide-title {
   text-align: center;
-  color: #203b27;
+  color: #1F1A17;
   font-size: 34rpx;
   font-weight: 700;
   line-height: 46rpx;
@@ -32,7 +32,7 @@
   width: 48rpx;
   height: 48rpx;
   border-radius: 50%;
-  background: #6c8f6c;
+  background: #C2593A;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -40,7 +40,7 @@
   font-size: 26rpx;
   font-weight: 600;
   flex: 0 0 auto;
-  box-shadow: 0 3rpx 8rpx rgba(90, 122, 90, 0.16);
+  box-shadow: 0 3rpx 8rpx rgba(194, 89, 58, 0.16);
   z-index: 1;
 }
 
@@ -50,12 +50,14 @@
   top: 68rpx;
   bottom: -24rpx;
   width: 2rpx;
-  background: #cbd7c8;
+  background: #E6CFC4;
 }
 
 .guide-icon {
-  width: 64rpx;
-  height: 64rpx;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
   flex: 0 0 auto;
 }
 
@@ -220,5 +222,7 @@
 .footer-icon {
   width: 44rpx;
   height: 44rpx;
-  opacity: 0.82;
+  border-radius: 10rpx;
+  overflow: hidden;
+  opacity: 0.92;
 }

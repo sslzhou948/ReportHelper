@@ -55,7 +55,7 @@
     <view wx:for="{{groupedMetrics}}" wx:key="category" wx:for-index="groupIndex" class="health-pad metric-group-wrap">
       <view class="metric-group-card">
         <view class="metric-group-head">
-          <image class="group-icon" src="{{item.icon}}" mode="aspectFit" />
+          <image class="group-icon" src="{{item.icon}}" mode="aspectFill" />
           <view class="group-title">{{item.categoryCn}}</view>
           <view class="group-count">{{item.items.length}} 项</view>
           <view wx:if="{{item.abnormalCount > 0}}" class="group-abnormal">{{item.abnormalCount}} 个异常指标</view>
@@ -76,7 +76,9 @@
           <view class="metric-name {{metric.isAbnormal ? 'with-warning' : ''}}">{{metric.metricName}}</view>
           <view class="metric-value {{metric.lastTone}}">{{metric.displayValue}}</view>
           <view class="metric-unit">{{metric.unit}}</view>
-          <view wx:if="{{metric.isAbnormal}}" class="metric-trend-up">↑</view>
+          <view wx:if="{{metric.lastTone === 'low'}}" class="metric-trend-down">↓</view>
+          <view wx:elif="{{metric.lastTone === 'high' || metric.lastTone === 'positive'}}" class="metric-trend-up">↑</view>
+          <view wx:elif="{{metric.isAbnormal}}" class="metric-trend-up">!</view>
           <view wx:else class="metric-dot"></view>
           <view class="metric-chevron">›</view>
         </view>

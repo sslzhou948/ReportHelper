@@ -1,5 +1,5 @@
 .export-ref-page {
-  background: #f7f5f2;
+  background: #F7F5F0;
 }
 
 .export-content {
@@ -10,7 +10,7 @@
   min-height: 154rpx;
   padding: 28rpx 30rpx;
   border-radius: 26rpx;
-  background: linear-gradient(135deg, #f6f8f3 0%, #edf3ec 100%);
+  background: linear-gradient(135deg, #FBF0EB 0%, #FDF4EF 100%);
   display: flex;
   align-items: center;
   gap: 28rpx;
@@ -20,6 +20,8 @@
   width: 96rpx;
   height: 96rpx;
   flex: 0 0 auto;
+  border-radius: 22rpx;
+  overflow: hidden;
 }
 
 .export-hero-copy {
@@ -28,7 +30,7 @@
 }
 
 .export-hero-title {
-  color: #527858;
+  color: #C2593A;
   font-size: 34rpx;
   font-weight: 700;
   line-height: 44rpx;
@@ -71,8 +73,10 @@
 }
 
 .export-row-icon {
-  width: 42rpx;
-  height: 42rpx;
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 14rpx;
+  overflow: hidden;
   flex: 0 0 auto;
 }
 
@@ -105,7 +109,7 @@
   margin-top: 28rpx;
   height: 88rpx;
   border-radius: 22rpx;
-  background: linear-gradient(145deg, #638965 0%, #527858 100%);
+  background: #C2593A;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -113,7 +117,7 @@
   gap: 14rpx;
   font-size: 31rpx;
   font-weight: 700;
-  box-shadow: 0 8rpx 18rpx rgba(50, 76, 51, 0.14);
+  box-shadow: 0 8rpx 18rpx rgba(194, 89, 58, 0.18);
 }
 
 .export-primary.disabled {
@@ -139,6 +143,8 @@
 .export-result-icon {
   width: 96rpx;
   height: 96rpx;
+  border-radius: 22rpx;
+  overflow: hidden;
   flex: 0 0 auto;
 }
 
@@ -148,7 +154,7 @@
 }
 
 .export-result-title {
-  color: #527858;
+  color: #C2593A;
   font-size: 32rpx;
   font-weight: 700;
   line-height: 42rpx;
@@ -170,7 +176,7 @@
   height: 72rpx;
   border-radius: 18rpx;
   border: 2rpx dashed #b8b0a7;
-  color: #527858;
+  color: #C2593A;
   display: flex;
   align-items: center;
   justify-content: center;

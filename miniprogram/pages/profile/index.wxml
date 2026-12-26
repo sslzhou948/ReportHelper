@@ -12,7 +12,7 @@
     <view class="profile-pad profile-card-wrap">
       <view class="profile-card">
         <view class="profile-card-head">
-          <image class="profile-avatar" src="/assets/ui-refresh/profile-avatar-line.png" mode="aspectFit" />
+          <image class="profile-avatar" src="/assets/ui-refresh/profile-avatar-line.png" mode="aspectFill" />
           <view class="profile-main">
             <view class="profile-name">{{profile.realName}}</view>
             <view class="profile-summary">{{profile.summary}}</view>
@@ -45,13 +45,13 @@
       <view class="profile-pad">
         <view class="profile-menu-card">
           <view class="profile-menu-row" bindtap="goArchive">
-            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-folder.png" mode="aspectFit" />
+            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-folder.png" mode="aspectFill" />
             <view class="profile-menu-label">我的档案</view>
             <view class="profile-menu-value">当前档案：{{profile.relation}}（{{profile.realName}}）</view>
             <view class="profile-chevron">›</view>
           </view>
           <view class="profile-menu-row" bindtap="openSwitcher">
-            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-stack.png" mode="aspectFit" />
+            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-stack.png" mode="aspectFill" />
             <view class="profile-menu-label">档案管理</view>
             <view class="profile-menu-value">{{profiles.length}} 份档案</view>
             <view class="profile-chevron">›</view>
@@ -65,25 +65,25 @@
       <view class="profile-pad">
         <view class="profile-menu-card">
           <view class="profile-menu-row" data-title="数据导出" bindtap="showStatic">
-            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-export.png" mode="aspectFit" />
+            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-export.png" mode="aspectFill" />
             <view class="profile-menu-label">数据导出</view>
             <view class="profile-menu-value">报告与指标记录</view>
             <view class="profile-chevron">›</view>
           </view>
           <view class="profile-menu-row" data-title="报告归档管理" bindtap="showStatic">
-            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-archive.png" mode="aspectFit" />
+            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-archive.png" mode="aspectFill" />
             <view class="profile-menu-label">报告归档管理</view>
             <view class="profile-menu-value">{{reportsCount}} 份报告</view>
             <view class="profile-chevron">›</view>
           </view>
           <view class="profile-menu-row" data-title="检查项管理" bindtap="showStatic">
-            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-template.png" mode="aspectFit" />
+            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-template.png" mode="aspectFill" />
             <view class="profile-menu-label">检查项管理</view>
             <view class="profile-menu-value">单位和参考值</view>
             <view class="profile-chevron">›</view>
           </view>
           <view class="profile-menu-row danger" data-title="清空当前档案数据" bindtap="showStatic">
-            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-trash.png" mode="aspectFit" />
+            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-trash.png" mode="aspectFill" />
             <view class="profile-menu-label">清空当前档案数据</view>
             <view class="profile-menu-value"></view>
             <view class="profile-chevron">›</view>
@@ -97,13 +97,13 @@
       <view class="profile-pad">
         <view class="profile-menu-card">
           <view class="profile-menu-row" data-title="使用指南" bindtap="showStatic">
-            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-guide.png" mode="aspectFit" />
+            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-guide.png" mode="aspectFill" />
             <view class="profile-menu-label">使用指南</view>
             <view class="profile-menu-value"></view>
             <view class="profile-chevron">›</view>
           </view>
           <view class="profile-menu-row" data-title="指标说明" bindtap="showStatic">
-            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-help.png" mode="aspectFit" />
+            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-help.png" mode="aspectFill" />
             <view class="profile-menu-label">指标说明</view>
             <view class="profile-menu-value"></view>
             <view class="profile-chevron">›</view>
@@ -117,13 +117,13 @@
       <view class="profile-pad">
         <view class="profile-menu-card">
           <view class="profile-menu-row" data-title="意见反馈" bindtap="showStatic">
-            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-feedback.png" mode="aspectFit" />
+            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-feedback.png" mode="aspectFill" />
             <view class="profile-menu-label">意见反馈</view>
             <view class="profile-menu-value"></view>
             <view class="profile-chevron">›</view>
           </view>
           <view class="profile-menu-row" data-title="关于我们 v1.0.0" bindtap="showStatic">
-            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-info.png" mode="aspectFit" />
+            <image class="profile-menu-icon" src="/assets/ui-refresh/profile-info.png" mode="aspectFill" />
             <view class="profile-menu-label">关于我们</view>
             <view class="profile-menu-value">v1.0.0</view>
             <view class="profile-chevron">›</view>
@@ -134,7 +134,7 @@
 
     <view class="profile-pad profile-logout-wrap">
       <view class="profile-logout-card" bindtap="logout">
-        <image class="profile-logout-icon" src="/assets/ui-refresh/profile-logout.png" mode="aspectFit" />
+        <image class="profile-logout-icon" src="/assets/ui-refresh/profile-logout.png" mode="aspectFill" />
         <view>退出登录</view>
       </view>
     </view>
@@ -173,7 +173,7 @@
   <profile-switcher
     visible="{{switcherVisible}}"
     profiles="{{profiles}}"
-    currentProfileId="{{profile.id}}"
+    currentProfileId="{{profile ? profile.id : ''}}"
     bind:close="closeSwitcher"
     bind:switch="switchProfile"
     bind:add="addProfile"

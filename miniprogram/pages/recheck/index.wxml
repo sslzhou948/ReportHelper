@@ -13,7 +13,7 @@
       <view class="next-card">
         <view class="next-title">下次复查</view>
         <view class="next-overview" bindtap="goNextDetail">
-          <image class="next-calendar" src="/assets/ui-refresh/recheck-calendar-large.png" mode="aspectFit" />
+          <image class="next-calendar" src="/assets/ui-refresh/recheck-calendar-large.png" mode="aspectFill" />
           <view class="next-main">
             <view class="next-date-line">
               <text class="next-date-number">{{nextPlan.monthNumber}}</text>
@@ -79,7 +79,7 @@
 
   <view wx:else class="recheck-pad empty-wrap">
     <view class="empty-card" bindtap="goNew">
-      <image class="empty-icon" src="/assets/ui-refresh/recheck-calendar-large.png" mode="aspectFit" />
+      <image class="empty-icon" src="/assets/ui-refresh/recheck-calendar-large.png" mode="aspectFill" />
       <view class="empty-title">还没有复查计划</view>
       <view class="empty-sub">新增下一次复查后，这里会显示准备进度和待办事项。</view>
     </view>
@@ -98,7 +98,7 @@
           <view class="date-month">{{item.monthText}}</view>
         </view>
         <view class="future-divider"></view>
-        <image class="future-icon" src="{{item.icon}}" mode="aspectFit" />
+        <image class="future-icon" src="{{item.icon}}" mode="aspectFill" />
         <view class="future-main">
           <view class="future-title">{{item.type}}</view>
           <view class="future-hospital">{{item.hospital}}</view>

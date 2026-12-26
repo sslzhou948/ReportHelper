@@ -1,5 +1,5 @@
 .profile-ref-page {
-  background: #F7F5F2;
+  background: #F7F5F0;
 }
 
 .profile-hero {
@@ -10,8 +10,8 @@
   color: #FFFFFF;
   background:
     radial-gradient(circle at 38% -20%, rgba(255, 255, 255, 0.15), transparent 38%),
-    linear-gradient(145deg, #739672 0%, #638965 48%, #527858 100%);
-  box-shadow: 0 10rpx 24rpx rgba(59, 82, 59, 0.14);
+    linear-gradient(145deg, #D16D4E 0%, #C2593A 48%, #C2593A 100%);
+  box-shadow: 0 10rpx 24rpx rgba(194, 89, 58, 0.16);
   box-sizing: border-box;
 }
 
@@ -23,12 +23,12 @@
 }
 
 .profile-title {
-  color: #F7FAF7;
+  color: #FFFFFF;
   font-size: 36rpx;
   font-weight: 800;
   line-height: 1.2;
   text-align: center;
-  text-shadow: 0 2rpx 8rpx rgba(32, 62, 38, 0.12);
+  text-shadow: 0 2rpx 8rpx rgba(92, 38, 22, 0.14);
 }
 
 .profile-shell {
@@ -37,7 +37,7 @@
   min-height: calc(100vh - 190rpx);
   margin-top: -56rpx;
   padding-top: 58rpx;
-  background: #F7F5F2;
+  background: #F7F5F0;
   border-top-left-radius: 58rpx;
   border-top-right-radius: 58rpx;
   overflow: hidden;
@@ -81,6 +81,9 @@
   width: 126rpx;
   height: 126rpx;
   border-radius: 50%;
+  overflow: hidden;
+  background: #FBF0EB;
+  border: 2rpx solid #F0DDD3;
 }
 
 .profile-main {
@@ -124,7 +127,7 @@
   height: 60rpx;
   min-width: 104rpx;
   padding: 0 4rpx 0 18rpx;
-  color: #527858;
+  color: #C2593A;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -167,7 +170,7 @@
 }
 
 .profile-stat-num {
-  color: #527858;
+  color: #C2593A;
   font-size: 39rpx;
   font-weight: 800;
   line-height: 1;
@@ -219,8 +222,10 @@
 
 .profile-menu-icon {
   flex: 0 0 auto;
-  width: 48rpx;
-  height: 48rpx;
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 14rpx;
+  overflow: hidden;
 }
 
 .profile-menu-label {
@@ -290,8 +295,10 @@
 }
 
 .profile-logout-icon {
-  width: 52rpx;
-  height: 52rpx;
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
 }
 
 .dev-section {
@@ -339,8 +346,8 @@
 }
 
 .dev-status.ok {
-  background: #E7EEE5;
-  color: #527858;
+  background: #FBF0EB;
+  color: #C2593A;
 }
 
 .dev-segment {
@@ -364,7 +371,7 @@
 }
 
 .dev-option.active {
-  background: linear-gradient(145deg, #6D946D 0%, #527858 100%);
+  background: linear-gradient(145deg, #CF6B4D 0%, #C2593A 100%);
   color: #FFFFFF;
 }
 

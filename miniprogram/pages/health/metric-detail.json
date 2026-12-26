@@ -1,4 +1,6 @@
 {
+  "backgroundColorTop": "#F7F5F0",
+  "backgroundColorBottom": "#F7F5F0",
   "usingComponents": {
     "hh-pill": "/components/pill/pill",
     "trend-chart": "/components/trend-chart/trend-chart"

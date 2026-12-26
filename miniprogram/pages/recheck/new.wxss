@@ -1,5 +1,5 @@
 .page {
-  background: #F7F5F2;
+  background: #F7F5F0;
   color: #24211D;
   padding-bottom: calc(48rpx + env(safe-area-inset-bottom));
 }
@@ -9,7 +9,7 @@
   top: auto;
   min-height: 186rpx;
   padding: 122rpx 32rpx 20rpx;
-  background: #F7F5F2;
+  background: #F7F5F0;
   border-bottom: 0;
   box-shadow: none;
 }
@@ -27,7 +27,7 @@
 }
 
 .recheck-edit-nav .nav-side.right {
-  color: #527858;
+  color: #C2593A;
 }
 
 .recheck-form-wrap {
@@ -107,7 +107,7 @@
 }
 
 .section-action {
-  color: #527858;
+  color: #C2593A;
   font-size: 28rpx;
   font-weight: 500;
 }
@@ -141,9 +141,9 @@
 }
 
 .todo-box.done {
-  background: #527858;
-  border-color: #527858;
-  box-shadow: 0 4rpx 10rpx rgba(50, 76, 51, 0.12);
+  background: #C2593A;
+  border-color: #C2593A;
+  box-shadow: 0 4rpx 10rpx rgba(194, 89, 58, 0.16);
 }
 
 .todo-muted {
@@ -185,7 +185,7 @@
   padding: 0 28rpx;
   border: 2rpx dashed #D0C9BF;
   border-radius: 18rpx;
-  color: #527858;
+  color: #C2593A;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -262,8 +262,8 @@
   height: 54rpx;
   padding: 0 22rpx;
   border-radius: 18rpx;
-  background: #E7EEE5;
-  color: #527858;
+  background: #FBF0EB;
+  color: #C2593A;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -300,8 +300,8 @@
   height: 56rpx;
   line-height: 56rpx;
   border-radius: 18rpx;
-  background: #E7EEE5;
-  color: #527858;
+  background: #FBF0EB;
+  color: #C2593A;
   font-size: 24rpx;
   font-weight: 600;
   text-align: center;
@@ -329,10 +329,10 @@
 .new-save-zone .btn {
   height: 88rpx;
   border-radius: 18rpx;
-  background: linear-gradient(145deg, #638965 0%, #527858 100%);
+  background: linear-gradient(145deg, #C2593A 0%, #C2593A 100%);
   font-size: 31rpx;
   font-weight: 700;
-  box-shadow: 0 8rpx 18rpx rgba(50, 76, 51, 0.14);
+  box-shadow: 0 8rpx 18rpx rgba(194, 89, 58, 0.18);
 }
 
 .btn.disabled {

@@ -3,7 +3,7 @@
 }
 
 .manual-entry-page {
-  background: #F7F5F2;
+  background: #F7F5F0;
   color: #24211D;
 }
 
@@ -12,7 +12,7 @@
   top: auto;
   min-height: 186rpx;
   padding: 122rpx 32rpx 20rpx;
-  background: #F7F5F2;
+  background: #F7F5F0;
   border-bottom: 0;
   box-shadow: none;
 }
@@ -38,7 +38,7 @@
   padding: 24rpx 34rpx;
   border-radius: 28rpx;
   border: 0;
-  background: linear-gradient(135deg, #EDF4EA 0%, #E5EDE1 100%);
+  background: linear-gradient(135deg, #FDF4EF 0%, #F8E8DF 100%);
   display: flex;
   align-items: center;
   gap: 24rpx;
@@ -90,7 +90,7 @@
   width: 8rpx;
   height: 34rpx;
   border-radius: 8rpx;
-  background: #5A7A5A;
+  background: #C2593A;
 }
 
 .form-card {
@@ -163,7 +163,7 @@
 .field-input.value {
   font-size: 34rpx;
   font-weight: 600;
-  color: #2F4F37;
+  color: #B34B2D;
 }
 
 .field-chevron {
@@ -177,7 +177,7 @@
 }
 
 .custom-source {
-  color: #5A7A5A;
+  color: #C2593A;
   font-weight: 600;
 }
 
@@ -266,7 +266,7 @@
   border-radius: 22rpx;
   font-size: 31rpx;
   font-weight: 700;
-  box-shadow: 0 8rpx 20rpx rgba(54, 83, 58, 0.18);
+  box-shadow: 0 8rpx 20rpx rgba(194, 89, 58, 0.22);
 }
 
 .btn-icon {
@@ -281,5 +281,5 @@
 
 .bottom-action .btn.secondary {
   box-shadow: none;
-  border: 2rpx solid #5A7A5A;
+  border: 2rpx solid #C2593A;
 }

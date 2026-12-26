@@ -1,6 +1,7 @@
 const { api } = require('../../utils/api');
 const { showApiErrorFeedback } = require('../../utils/error');
 const { buildDefaultTodos, defaultRecheckDate, validateRecheckPlan } = require('../../utils/recheck');
+const { safeNavigateBack } = require('../../utils/navigation');
 
 function areAllTodosDone(todos) {
   return !!(todos && todos.length) && todos.every((todo) => !!todo.isDone);
@@ -66,7 +67,7 @@ Page({
   },
 
   goBack() {
-    wx.navigateBack();
+    safeNavigateBack('/pages/recheck/index');
   },
 
   setField(key, value) {
@@ -172,7 +173,7 @@ Page({
         title: '\u5df2\u4fdd\u5b58',
         icon: 'success'
       });
-      setTimeout(() => wx.navigateBack(), 500);
+      setTimeout(() => safeNavigateBack('/pages/recheck/index'), 500);
     }).catch((error) => {
       this.setData({ saving: false });
       showApiErrorFeedback(error, '\u4fdd\u5b58\u590d\u67e5\u8ba1\u5212\u5931\u8d25');

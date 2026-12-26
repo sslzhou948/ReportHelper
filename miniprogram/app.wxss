@@ -1,24 +1,35 @@
 page {
-  --bg: #EDEAE4;
+  --bg: #F7F5F0;
   --card: #FFFFFF;
-  --ink: #3C3630;
-  --ink-2: #7A7065;
-  --ink-3: #9A9085;
-  --border: #D8D4CC;
-  --border-soft: #E5E1DA;
-  --primary: #5A7A5A;
-  --primary-soft: #E3EAE0;
-  --high: #C07060;
-  --high-soft: #F5E2DC;
-  --low: #5A7AA8;
-  --low-soft: #DDE3EE;
-  --warn: #A8682E;
-  --warn-soft: #FAF0E0;
+  --ink: #1F1A17;
+  --ink-2: #5C534D;
+  --ink-3: #857A72;
+  --border: #E2DBD2;
+  --border-soft: rgba(45, 32, 24, 0.065);
+  --primary: #C2593A;
+  --primary-soft: #FBF0EB;
+  --high: #DC2626;
+  --high-soft: #FEF2F2;
+  --low: #2563EB;
+  --low-soft: #EFF6FF;
+  --warn: #B45309;
+  --warn-soft: #FEF6E6;
+  --hig-canvas: #F7F5F0;
+  --hig-surface: #FFFFFF;
+  --hig-fill: rgba(133, 122, 114, 0.12);
+  --hig-sep: rgba(45, 32, 24, 0.065);
+  --hig-accent: #C2593A;
+  --hig-accent-soft: #FBF0EB;
+  --hig-ok: #2E7D5B;
+  --hig-ok-soft: #ECF7F1;
+  --hig-card-shadow: 0 2rpx 4rpx rgba(45, 32, 24, 0.04), 0 16rpx 44rpx -8rpx rgba(45, 32, 24, 0.065);
+  --hig-aura: radial-gradient(110% 42% at 80% 0%, rgba(194, 89, 58, 0.075) 0%, rgba(194, 89, 58, 0) 70%), radial-gradient(90% 48% at 10% 5%, rgba(235, 198, 178, 0.12) 0%, rgba(235, 198, 178, 0) 65%);
+  --font-num: "DIN Alternate", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
   background: var(--bg);
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 28rpx;
-  line-height: 1.35;
+  line-height: 1.4;
   overflow-x: hidden;
 }
 
@@ -53,7 +64,7 @@ view, text, input, textarea, scroll-view, picker, image {
   flex: 1;
   text-align: center;
   font-size: 34rpx;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 44rpx;
 }
 
@@ -79,7 +90,7 @@ view, text, input, textarea, scroll-view, picker, image {
 .banner {
   min-height: 312rpx;
   padding: 160rpx 36rpx 34rpx;
-  background: linear-gradient(160deg, #6B8E6B 0%, #5A7A5A 100%);
+  background: linear-gradient(160deg, #D16D4E 0%, #C2593A 100%);
   color: #FFFFFF;
   border-bottom-left-radius: 56rpx;
   border-bottom-right-radius: 56rpx;
@@ -92,7 +103,7 @@ view, text, input, textarea, scroll-view, picker, image {
   justify-content: space-between;
   align-items: center;
   font-size: 28rpx;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .section-action {
@@ -182,7 +193,7 @@ view, text, input, textarea, scroll-view, picker, image {
 
 .title {
   font-size: 34rpx;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .body {
@@ -197,7 +208,7 @@ view, text, input, textarea, scroll-view, picker, image {
 }
 
 .tiny {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--ink-3);
   line-height: 1.5;
 }
@@ -211,7 +222,7 @@ view, text, input, textarea, scroll-view, picker, image {
   align-items: center;
   justify-content: center;
   font-size: 30rpx;
-  font-weight: 700;
+  font-weight: 600;
   width: 100%;
   max-width: none;
   margin-left: 0;
@@ -299,10 +310,12 @@ view, text, input, textarea, scroll-view, picker, image {
 
 .value-high {
   color: var(--high);
+  font-variant-numeric: tabular-nums;
 }
 
 .value-low {
   color: var(--low);
+  font-variant-numeric: tabular-nums;
 }
 
 .flex {

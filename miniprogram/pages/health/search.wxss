@@ -1,11 +1,11 @@
 .search-ref-page {
-  background: #F7F5F2;
+  background: #F7F5F0;
   color: #24211D;
   padding-bottom: calc(64rpx + env(safe-area-inset-bottom));
 }
 
 .search-nav {
-  background: #F7F5F2;
+  background: #F7F5F0;
   border-bottom: 0;
   box-shadow: none;
 }
@@ -30,7 +30,7 @@
   height: 96rpx;
   padding: 0 24rpx;
   border-radius: 30rpx;
-  border: 3rpx solid #668865;
+  border: 3rpx solid #C2593A;
   background: #FFFFFF;
   display: flex;
   align-items: center;
@@ -201,5 +201,5 @@
   width: 72rpx;
   height: 72rpx;
   border-radius: 50%;
-  background: #E7EEE5;
+  background: #FBF0EB;
 }

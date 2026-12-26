@@ -4,8 +4,8 @@
   justify-content: center;
   min-height: 44rpx;
   padding: 6rpx 16rpx;
-  border-radius: 20rpx;
-  background: #F2EEE7;
+  border-radius: 999rpx;
+  background: var(--hig-fill);
   color: var(--ink-2);
   font-size: 22rpx;
   font-weight: 600;
@@ -17,8 +17,8 @@
 }
 
 .hh-pill.primary {
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: var(--hig-accent-soft);
+  color: var(--hig-accent);
 }
 
 .hh-pill.high {
@@ -31,7 +31,12 @@
   color: var(--low);
 }
 
+.hh-pill.ok {
+  background: var(--hig-ok-soft);
+  color: var(--hig-ok);
+}
+
 .hh-pill.warn {
-  background: #F7E8D8;
+  background: var(--warn-soft);
   color: var(--warn);
 }

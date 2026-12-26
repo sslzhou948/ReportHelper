@@ -21,14 +21,14 @@
     <view class="upload-pad upload-action-wrap">
       <view class="upload-actions">
         <view class="upload-action" bindtap="chooseCamera">
-          <image class="upload-icon" src="/assets/ui-refresh/upload-camera-tabler.png" mode="aspectFit" />
+          <image class="upload-icon" src="/assets/ui-refresh/upload-camera-tabler.png" mode="aspectFill" />
           <view>
             <view class="upload-action-title">拍照</view>
             <view class="upload-action-sub">使用相机</view>
           </view>
         </view>
         <view class="upload-action" bindtap="chooseAlbum">
-          <image class="upload-icon" src="/assets/ui-refresh/upload-photo-tabler.png" mode="aspectFit" />
+          <image class="upload-icon" src="/assets/ui-refresh/upload-photo-tabler.png" mode="aspectFill" />
           <view>
             <view class="upload-action-title">从相册</view>
             <view class="upload-action-sub">最多 {{maxUploadPhotos}} 张</view>
@@ -66,10 +66,7 @@
         <image class="merge-helper-icon" src="/assets/ui-refresh/upload-paperclip-tabler.png" mode="aspectFit" />
         <view class="merge-helper-text">同一份报告跨页拍摄时，点右下角合并图标，按顺序选择多张图片，系统会合并为 1 份报告识别。</view>
       </view>
-      <view wx:else class="empty-upload">
-        <view class="body strong">还没有选择报告图片</view>
-        <view class="tiny mt-8">请先拍照或从相册选择检查报告，最多上传 {{maxUploadPhotos}} 张。</view>
-      </view>
+      <view wx:else class="empty-upload-hint">点击上方「拍照」「从相册」或「+」添加检查报告图片，支持多页合并识别。</view>
       <view wx:if="{{showFixtureEntry}}" class="fixture-entry">
         <view>
           <view class="body strong">真实样例识别结果</view>

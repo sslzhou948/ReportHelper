@@ -1,9 +1,11 @@
+const { safeNavigateBack } = require('../../utils/navigation');
+
 let versionTapCount = 0;
 let versionTapTimer = null;
 
 Page({
   goBack() {
-    wx.navigateBack();
+    safeNavigateBack('/pages/profile/index');
   },
   tapVersion() {
     versionTapCount += 1;

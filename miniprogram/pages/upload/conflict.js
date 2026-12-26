@@ -1,5 +1,6 @@
 const { api } = require('../../utils/api');
 const { showApiErrorToast } = require('../../utils/error');
+const { safeNavigateBack } = require('../../utils/navigation');
 
 function sourceLabel(sourcePhotoId) {
   const match = String(sourcePhotoId || '').match(/\d+/);
@@ -168,7 +169,7 @@ Page({
   },
 
   goBack() {
-    wx.navigateBack();
+    safeNavigateBack('/pages/home/index');
   },
 
   choose(event) {
@@ -200,7 +201,7 @@ Page({
     if (this.data.saving) return Promise.resolve(false);
     const conflicts = this.data.conflicts || [];
     if (!conflicts.length && !this.invalidConflicts.length) {
-      wx.navigateBack();
+      safeNavigateBack('/pages/home/index');
       return Promise.resolve(false);
     }
     this.setData({ saving: true });
@@ -221,7 +222,7 @@ Page({
       if (previous && typeof previous.loadTask === 'function') {
         previous.loadTask();
       }
-      setTimeout(() => wx.navigateBack(), 500);
+      setTimeout(() => safeNavigateBack('/pages/home/index'), 500);
     }).catch((error) => {
       this.setData({ saving: false });
       showApiErrorToast(error, '应用选择失败');

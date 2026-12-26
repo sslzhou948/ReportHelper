@@ -38,7 +38,7 @@
               <view class="date-day">{{report.dateTile}}</view>
               <view class="date-week">{{report.weekday}}</view>
             </view>
-            <image class="report-icon" src="/assets/ui-refresh/report-doc.png" mode="aspectFit" />
+            <image class="report-icon" src="/assets/ui-refresh/report-doc.png" mode="aspectFill" />
             <view class="report-main">
               <view class="report-title">{{report.title}}</view>
               <view class="report-meta">{{report.hospital}}</view>

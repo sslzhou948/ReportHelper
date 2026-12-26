@@ -1,5 +1,7 @@
+const { safeNavigateBack } = require('../../utils/navigation');
+
 Page({
   goBack() {
-    wx.navigateBack();
+    safeNavigateBack('/pages/profile/index');
   }
 });

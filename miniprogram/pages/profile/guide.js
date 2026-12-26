@@ -1,3 +1,5 @@
+const { safeNavigateBack } = require('../../utils/navigation');
+
 Page({
   data: {
     faqList: [
@@ -24,7 +26,7 @@ Page({
     ]
   },
   goBack() {
-    wx.navigateBack();
+    safeNavigateBack('/pages/profile/index');
   },
   openFaq(event) {
     const id = event.currentTarget.dataset.id;
@@ -35,7 +37,7 @@ Page({
       content: item.detail,
       showCancel: false,
       confirmText: '知道了',
-      confirmColor: '#5A7A5A'
+      confirmColor: '#C2593A'
     });
   }
 });

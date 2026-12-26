@@ -1,20 +1,48 @@
 .page {
-  background: #F7F5F2;
+  background: var(--hig-canvas);
 }
 
 .nav {
-  background: #FFFFFF;
+  position: relative;
+  top: auto;
+  min-height: 186rpx;
+  padding: 122rpx 32rpx 18rpx;
+  background: var(--hig-canvas);
   border-bottom: 0;
+  box-shadow: none;
+}
+
+.nav-side.left {
+  width: 156rpx;
+  color: var(--hig-accent);
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.nav-title {
+  color: #1C1C1A;
+  font-size: 34rpx;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .pad {
-  padding: 0 22rpx;
+  padding: 0 32rpx;
+}
+
+.section-title {
+  padding: 0 32rpx;
+  font-size: 32rpx;
+  color: #1C1C1A;
 }
 
 .pad > .card {
-  border-radius: 22rpx;
-  border-color: #E7E1D9;
-  box-shadow: 0 8rpx 24rpx rgba(42, 39, 34, 0.055);
+  border-radius: 36rpx;
+  border: 1rpx solid var(--hig-sep);
+  box-shadow: var(--hig-card-shadow);
 }
 
 .card-pad {
@@ -33,10 +61,10 @@
   width: 220rpx;
   height: 68rpx;
   border-radius: 18rpx;
-  border: 1rpx solid #527858;
-  color: #527858;
+  border: 1rpx solid var(--hig-accent);
+  color: var(--hig-accent);
   font-size: 26rpx;
-  font-weight: 700;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -45,22 +73,24 @@
 .pin-action {
   flex: 0 0 auto;
   min-width: 128rpx;
+  width: 156rpx;
   height: 56rpx;
   padding: 0 18rpx;
-  border-radius: 22rpx;
-  background: #EAF0E7;
-  color: #527858;
+  border-radius: 999rpx;
+  background: var(--hig-accent-soft);
+  color: var(--hig-accent);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8rpx;
   font-size: 24rpx;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .pin-action.active {
-  background: #527858;
+  background: var(--hig-accent);
   color: #FFFFFF;
 }
 
@@ -69,21 +99,24 @@
 }
 
 .pin-dot {
-  width: 28rpx;
-  height: 28rpx;
-  border-radius: 14rpx;
-  background: rgba(255, 255, 255, 0.38);
+  width: 26rpx;
+  height: 26rpx;
+  border-radius: 13rpx;
+  background: rgba(255, 255, 255, 0.28);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20rpx;
-  font-weight: 900;
+  font-size: 18rpx;
+  font-weight: 700;
 }
 
 .metric-big {
-  font-size: 74rpx;
+  font-family: var(--font-num);
+  font-size: 72rpx;
   font-weight: 700;
-  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.08;
+  white-space: nowrap;
 }
 
 .metric-big.low,
@@ -100,8 +133,8 @@
 
 .metric-unit {
   margin-left: 8rpx;
-  font-size: 28rpx;
-  color: var(--ink-3);
+  font-size: 26rpx;
+  color: #7E7972;
   font-weight: 400;
 }
 
@@ -114,7 +147,7 @@
 
 .notice {
   padding: 20rpx 24rpx;
-  border-radius: 16rpx;
+  border-radius: 20rpx;
   background: var(--warn-soft);
   color: var(--warn);
   font-size: 24rpx;
@@ -124,54 +157,60 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20rpx;
+  margin-bottom: 18rpx;
 }
 
 .range-row {
   margin-bottom: 18rpx;
-  display: flex;
-  gap: 16rpx;
+  padding: 5rpx;
+  border-radius: 20rpx;
+  background: var(--hig-fill);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4rpx;
 }
 
 .range-chip {
-  min-width: 114rpx;
-  height: 52rpx;
-  padding: 0 26rpx;
-  border-radius: 26rpx;
-  background: #FFFFFF;
-  border: 1rpx solid #ECE7DF;
-  color: #4F4841;
-  font-size: 25rpx;
+  min-width: 0;
+  height: 50rpx;
+  padding: 0 8rpx;
+  border-radius: 15rpx;
+  background: transparent;
+  border: 0;
+  color: #5E5A54;
+  font-size: 24rpx;
+  font-weight: 500;
   display: flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
 }
 
 .range-chip.active {
-  min-width: 96rpx;
-  background: linear-gradient(145deg, #6D946D 0%, #527858 100%);
-  border-color: #527858;
-  color: #FFFFFF;
-  font-weight: 800;
-  box-shadow: 0 5rpx 12rpx rgba(50, 76, 51, 0.14);
+  background: #FFFFFF;
+  color: #1C1C1A;
+  font-weight: 600;
+  box-shadow: 0 3rpx 8rpx rgba(28, 28, 26, 0.08);
 }
 
 .strong {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .history-value {
-  font-size: 28rpx;
+  font-family: var(--font-num);
+  font-size: 30rpx;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .arrow {
-  color: var(--ink-3);
-  font-size: 40rpx;
+  color: #9A958E;
+  font-size: 36rpx;
 }
 
 .row {
   min-height: 96rpx;
-  padding: 24rpx 28rpx;
-  border-bottom-color: #E7E1D9;
+  padding: 22rpx 28rpx;
+  border-bottom-color: var(--hig-sep);
 }

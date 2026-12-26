@@ -1,6 +1,16 @@
 const { api } = require('../../utils/api');
 const { showApiErrorFeedback } = require('../../utils/error');
 const { validateProfile } = require('../../utils/profile');
+const { safeNavigateBack } = require('../../utils/navigation');
+
+function decodeQueryValue(value) {
+  if (!value) return '';
+  try {
+    return decodeURIComponent(value);
+  } catch (error) {
+    return value;
+  }
+}
 
 const relationOptions = [
   { label: '\u6211\u81ea\u5df1', value: '\u6211\u81ea\u5df1' },
@@ -92,7 +102,7 @@ Page({
 
   onLoad(query = {}) {
     this.setData({ onboarding: query.onboarding === '1' });
-    refreshForm(this, defaultProfile(query.relation));
+    refreshForm(this, defaultProfile(decodeQueryValue(query.relation)));
   },
 
   goBack() {
@@ -100,7 +110,7 @@ Page({
       wx.reLaunch({ url: '/pages/profile/onboard?state=noProfile' });
       return;
     }
-    wx.navigateBack();
+    safeNavigateBack('/pages/profile/index');
   },
 
   inputField(event) {

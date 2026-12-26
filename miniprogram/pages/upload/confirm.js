@@ -2,6 +2,7 @@ const { api } = require('../../utils/api');
 const { isNotFoundError, showApiErrorToast } = require('../../utils/error');
 const { isRecognizingTaskStatus, shouldShowRecognitionSlow } = require('../../utils/ocr-task');
 const { buildSourcePreviewUrls, getStoredUploadPhotos } = require('../../utils/source-preview');
+const { safeNavigateBack } = require('../../utils/navigation');
 
 const RECOGNITION_POLL_INTERVAL_MS = 1500;
 const RECOGNITION_SLOW_MS = 10000;
@@ -365,7 +366,7 @@ Page({
 
   goBack() {
     if (!this.taskId) {
-      wx.navigateBack();
+      safeNavigateBack('/pages/home/index');
       return;
     }
     wx.showModal({
@@ -508,7 +509,7 @@ Page({
       title: '拆分这份报告？',
       content: '会按图片页拆成多份待核查报告。已识别到的内容会保留在第一份，其余页面需要手动补录或重新上传核对。',
       confirmText: '拆分',
-      confirmColor: '#5B7F5E',
+      confirmColor: '#C2593A',
       success: (res) => {
         if (!res.confirm) return;
         this.setData({ splittingDraftIndex: index });
