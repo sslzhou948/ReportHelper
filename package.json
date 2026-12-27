@@ -2,7 +2,7 @@
   "name": "healthhelper-miniprogram",
   "version": "0.1.0",
   "private": true,
-  "description": "我的病例夹微信小程序工程",
+  "description": "安迹健康夹微信小程序工程",
   "scripts": {
     "test": "node tests/run-unit-tests.js && node tests/static-check.js && node tests/check-fixtures.js && node --check scripts/create-ocr-table-crop-experiment.js && node --check tests/devtools-flow.js && node --check tests/devtools-hybrid-flow.js && node --check tests/devtools-real-upload-flow.js && node --check tests/devtools-gpt-real-upload-flow.js",
     "check:all": "npm run test && npm run visual:check && npm run fixtures:check && npm --prefix backend run migration:check && npm --prefix backend run build && npm --prefix backend test",

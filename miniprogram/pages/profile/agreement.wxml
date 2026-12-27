@@ -7,7 +7,7 @@
   <view class="pad mt-12">
     <view class="legal-card">
       <view class="legal-title">服务说明</view>
-      <view class="legal-body">我的病例夹用于帮助用户整理检查报告、追踪复查事项和管理健康资料。应用不提供诊断、治疗建议或医疗决策替代。</view>
+      <view class="legal-body">安迹健康夹用于帮助用户整理检查报告、追踪复查事项和管理健康资料。应用不提供诊断、治疗建议或医疗决策替代。</view>
     </view>
     <view class="legal-card">
       <view class="legal-title">用户责任</view>
