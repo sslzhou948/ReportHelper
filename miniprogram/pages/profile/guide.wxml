@@ -51,7 +51,7 @@
 
     <view class="guide-footer">
       <image class="footer-icon" src="/assets/ui-refresh/profile-guide.png" mode="aspectFill" />
-      <text>安迹健康夹</text>
+      <text>拾单记</text>
     </view>
   </view>
 </view>

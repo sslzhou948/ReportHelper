@@ -3,7 +3,7 @@
     <view class="guest-visual">
       <image class="guest-visual-image" src="/assets/onboarding/login-hero-option1.jpg" mode="aspectFill" />
       <view class="guest-brand-overlay">
-        <view class="guest-brand-title">安迹健康夹</view>
+        <view class="guest-brand-title">拾单记</view>
         <view class="guest-brand-sub">把每一次检查，整理成安心的轨迹</view>
       </view>
     </view>
