@@ -1,7 +1,40 @@
 const { api } = require('../../utils/api');
+const { getRuntimeApiOptions } = require('../../utils/api-config');
 const { requestWxLoginCode } = require('../../utils/auth');
 const { showApiErrorToast } = require('../../utils/error');
 const { clearAuthSession, hasAuthSession } = require('../../utils/session');
+
+const WX_LOGIN_TIMEOUT_MS = 22000;
+const PREWARM_TIMEOUT_MS = 8000;
+
+function isRetryableLoginError(error) {
+  return !!error && (error.code === 'REQUEST_TIMEOUT' || error.code === 'NETWORK_ERROR');
+}
+
+function prewarmBackendConnection() {
+  if (typeof wx === 'undefined' || typeof wx.request !== 'function') return;
+  const options = getRuntimeApiOptions();
+  if (options.mode !== 'backend' || !options.baseUrl) return;
+  const baseUrl = String(options.baseUrl).replace(/\/$/, '');
+  wx.request({
+    url: `${baseUrl}/api/health`,
+    method: 'GET',
+    timeout: PREWARM_TIMEOUT_MS,
+    success: () => {},
+    fail: () => {}
+  });
+}
+
+function attemptWxLogin(retriesLeft = 1) {
+  return requestWxLoginCode()
+    .then((code) => api.authWxLogin({ code }, { timeout: WX_LOGIN_TIMEOUT_MS }))
+    .catch((error) => {
+      if (retriesLeft > 0 && isRetryableLoginError(error)) {
+        return attemptWxLogin(retriesLeft - 1);
+      }
+      throw error;
+    });
+}
 
 function agreementClass(agreed) {
   return agreed ? 'checked' : '';
@@ -27,6 +60,7 @@ Page({
   checkExistingSession() {
     if (!hasAuthSession()) {
       this.setData({ state: 'guest', checkingSession: false });
+      prewarmBackendConnection();
       return;
     }
 
@@ -75,7 +109,7 @@ Page({
     }
 
     this.setData({ loggingIn: true });
-    return requestWxLoginCode().then((code) => api.authWxLogin({ code })).then((session) => {
+    return attemptWxLogin(1).then((session) => {
       wx.setStorageSync('token', session.token);
       wx.setStorageSync('refreshToken', session.refreshToken);
       wx.setStorageSync('userId', session.userId);

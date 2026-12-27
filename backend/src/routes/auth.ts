@@ -15,11 +15,37 @@ function devOpenidFromCode(code: string) {
   return `dev_wx_${code.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48) || 'anonymous'}`;
 }
 
-type FetchLike = (url: string) => Promise<{
+const WX_CODE2SESSION_TIMEOUT_MS = 8000;
+
+type FetchLike = (url: string, init?: RequestInit) => Promise<{
   ok: boolean;
   status: number;
   json: () => Promise<Record<string, unknown>>;
 }>;
+
+async function fetchWxSessionOnce(url: string, fetcher: FetchLike) {
+  if (fetcher !== fetch) {
+    return fetcher(url);
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), WX_CODE2SESSION_TIMEOUT_MS);
+  try {
+    return await fetcher(url, { signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function fetchWxSessionWithRetry(url: string, fetcher: FetchLike, retriesLeft = 1) {
+  try {
+    return await fetchWxSessionOnce(url, fetcher);
+  } catch (error) {
+    if (retriesLeft > 0) {
+      return fetchWxSessionWithRetry(url, fetcher, retriesLeft - 1);
+    }
+    throw error;
+  }
+}
 
 function wxLoginFailureMessage(error: unknown) {
   return error instanceof Error ? error.message : String(error || 'unknown error');
@@ -39,7 +65,7 @@ export async function resolveWxLoginSession(env: Env, code: string, fetcher: Fet
   url.searchParams.set('js_code', code);
   url.searchParams.set('grant_type', 'authorization_code');
 
-  const response = await fetcher(url.toString());
+  const response = await fetchWxSessionWithRetry(url.toString(), fetcher, 1);
   const payload = await response.json();
   const errcode = payload.errcode;
   if (!response.ok || errcode) {
